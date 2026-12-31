@@ -1,0 +1,303 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator membership document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["Admin"] },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Parish user profile containing private contact info (PII isolated to owner or admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": {
+          "type": "string",
+          "enum": [
+            "Músico",
+            "Líder de Equipe",
+            "Líder de Paróquia",
+            "Pascom",
+            "Secretaria",
+            "Pároco",
+            "Admin"
+          ]
+        },
+        "team": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "active", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "initials", "email", "role", "team", "status", "createdAt", "updatedAt"]
+    },
+    "RegistrationRequest": {
+      "title": "RegistrationRequest",
+      "description": "Pending membership request containing PII readable only by requester or admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "birthDate": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "whatsapp": { "type": "string", "maxLength": 32 },
+        "requestedRole": {
+          "type": "string",
+          "enum": [
+            "Músico",
+            "Líder de Equipe",
+            "Líder de Paróquia",
+            "Pascom",
+            "Secretaria",
+            "Pároco",
+            "Admin"
+          ]
+        },
+        "assignedRole": {
+          "type": "string",
+          "enum": [
+            "Músico",
+            "Líder de Equipe",
+            "Líder de Paróquia",
+            "Pascom",
+            "Secretaria",
+            "Pároco",
+            "Admin"
+          ]
+        },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "birthDate",
+        "email",
+        "whatsapp",
+        "requestedRole",
+        "assignedRole",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Song": {
+      "title": "Song",
+      "description": "Catholic song sheet with chord/lyric lines for the parish library.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "author": { "type": "string", "maxLength": 120 },
+        "liturgicalFunction": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "key": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "formatLabel": { "type": "string", "maxLength": 60 },
+        "lines": { "type": "array", "description": "Up to 150 ChordLine maps" },
+        "approved": { "type": "boolean" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "author",
+        "liturgicalFunction",
+        "key",
+        "formatLabel",
+        "lines",
+        "approved",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MassCelebration": {
+      "title": "MassCelebration",
+      "description": "Mass celebration schedule, bounded playlist, and team roster.",
+      "type": "object",
+      "properties": {
+        "tabLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 160 },
+        "team": { "type": "string", "maxLength": 120 },
+        "noticeText": { "type": "string", "maxLength": 1000 },
+        "playlist": { "type": "array", "description": "Up to 30 PlaylistItem maps" },
+        "roster": { "type": "array", "description": "Up to 40 RosterMember maps" },
+        "isPublic": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tabLabel",
+        "title",
+        "location",
+        "team",
+        "noticeText",
+        "playlist",
+        "roster",
+        "isPublic",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Parish announcement shown on dashboard and projector controls.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "meta": { "type": "string", "maxLength": 60 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "tone": { "type": "string", "enum": ["primary", "secondary"] },
+        "isPublic": { "type": "boolean" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "meta", "body", "tone", "isPublic", "authorId", "createdAt", "updatedAt"]
+    },
+    "ParishTeam": {
+      "title": "ParishTeam",
+      "description": "Parish music or Pascom team summary with bounded member labels.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "leader": { "type": "string", "maxLength": 120 },
+        "membersCount": { "type": "number" },
+        "members": { "type": "array", "description": "Up to 40 member display strings" },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "leader", "membersCount", "members", "isPublic", "updatedAt"]
+    },
+    "DispatchLog": {
+      "title": "DispatchLog",
+      "description": "Admin-only audit log of team notifications dispatched.",
+      "type": "object",
+      "properties": {
+        "team": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "channels": { "type": "array", "description": "Up to 5 channel strings" },
+        "message": { "type": "string", "maxLength": 2000 },
+        "sentAt": { "type": "string", "maxLength": 60 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["team", "subject", "channels", "message", "sentAt", "authorId", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Branding, colors, links, and liturgical functions for the portal.",
+      "type": "object",
+      "properties": {
+        "parishName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "portalName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "primaryColor": { "type": "string", "maxLength": 20, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "secondaryColor": { "type": "string", "maxLength": 20, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "cancaoNovaUrl": { "type": "string", "maxLength": 1000 },
+        "youtubePsalmUrl": { "type": "string", "maxLength": 1000 },
+        "liturgicalFunctions": { "type": "array", "description": "Up to 40 function names" },
+        "seeded": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "parishName",
+        "portalName",
+        "logoUrl",
+        "primaryColor",
+        "secondaryColor",
+        "cancaoNovaUrl",
+        "youtubePsalmUrl",
+        "liturgicalFunctions",
+        "isPublic",
+        "updatedAt"
+      ]
+    },
+    "ProjectorState": {
+      "title": "ProjectorState",
+      "description": "Live assembly second-screen state synced in real time via onSnapshot.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 4000 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "pinImage": { "type": "boolean" },
+        "fixedNotice": { "type": "string", "maxLength": 1000 },
+        "freeNotice": { "type": "string", "maxLength": 2000 },
+        "isPublic": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "clientUpdatedAt": { "type": "number" }
+      },
+      "required": [
+        "category",
+        "title",
+        "content",
+        "imageUrl",
+        "pinImage",
+        "fixedNotice",
+        "freeNotice",
+        "isPublic",
+        "updatedBy",
+        "updatedAt",
+        "clientUpdatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator UID allowlist checked by Firestore rules."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles with private PII isolated per user or admin."
+    },
+    "/registrationRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/RegistrationRequest" },
+      "description": "Pending membership signup requests requiring admin review."
+    },
+    "/songs/{songId}": {
+      "schema": { "$ref": "#/entities/Song" },
+      "description": "Catholic song sheets and chords library."
+    },
+    "/masses/{massId}": {
+      "schema": { "$ref": "#/entities/MassCelebration" },
+      "description": "Mass celebrations, playlists, and rosters."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Parish announcements."
+    },
+    "/teams/{teamId}": {
+      "schema": { "$ref": "#/entities/ParishTeam" },
+      "description": "Music and Pascom teams."
+    },
+    "/dispatchLogs/{logId}": {
+      "schema": { "$ref": "#/entities/DispatchLog" },
+      "description": "Admin-only team communication dispatch logs."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Portal branding, theme colors, links, and liturgical functions."
+    },
+    "/projector/{screenId}": {
+      "schema": { "$ref": "#/entities/ProjectorState" },
+      "description": "Real-time projector assembly display state."
+    }
+  }
+}

@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harpa da Paróquia — Página Inicial (Celular)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f2b27d0f5c48cdcd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0D9488',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#5F030A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7F1D1D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#003732',
+        'light-tertiary': '#00313E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00495B',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF7F5',
+        'light-on-background': '#241918',
+        'light-surface': '#FAF7F5',
+        'light-surface-dim': '#EAD5D3',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#F9E3E1',
+        'light-surface-container-highest': '#F3DEDC',
+        'light-on-surface': '#241918',
+        'light-surface-variant': '#FBDBD8',
+        'light-on-surface-variant': '#574240',
+        'light-outline': '#8A716F',
+        'light-outline-variant': '#DEC0BD',
+        'light-inverse-surface': '#3A2D2C',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AD',
+        'dark-primary': '#FFB3AD',
+        'dark-on-primary': '#65080D',
+        'dark-primary-container': '#7F1D1D',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#97CFE4',
+        'dark-on-tertiary': '#003543',
+        'dark-tertiary-container': '#00495B',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B1110',
+        'dark-on-background': '#F3DEDC',
+        'dark-surface': '#1B1110',
+        'dark-surface-dim': '#1B1110',
+        'dark-surface-bright': '#433635',
+        'dark-surface-container-lowest': '#150C0B',
+        'dark-surface-container-low': '#241918',
+        'dark-surface-container': '#281D1C',
+        'dark-surface-container-high': '#332726',
+        'dark-surface-container-highest': '#3F3230',
+        'dark-on-surface': '#F3DEDC',
+        'dark-surface-variant': '#574240',
+        'dark-on-surface-variant': '#DEC0BD',
+        'dark-outline': '#A58A88',
+        'dark-outline-variant': '#574240',
+        'dark-inverse-surface': '#F3DEDC',
+        'dark-inverse-on-surface': '#3A2D2C',
+        'dark-inverse-primary': '#A53936',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Cabeçalho Mobile -->
+    <header class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <a href="../home-mobile/PaginaInicialMobile.html" class="flex items-center gap-gutter-sm text-light-on-surface">
+          <span class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_note</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Harpa da Paróquia</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Paróquia Santo Antônio</span>
+          </span>
+        </a>
+
+        <button type="button" onclick="switchMobileTab(&#39;login&#39;)" class="px-gutter-sm py-gutter-xs min-h-[36px] rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">
+          <span data-design-text-token="label-md">Entrar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Hero Compacto -->
+      <section class="flex flex-col gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">church</span>
+          <span>Pastoral de Música e Pascom</span>
+        </span>
+
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">Música, liturgia e projeção em comunhão.</h1>
+
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Cifras com mudança de tom, modo cantor, liturgia do dia e avisos da equipe direto no celular.</p>
+      </section>
+
+      <!-- Cartão Central de Cadastro e Login -->
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-md">
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+          <div role="tablist" aria-label="Acesso à paróquia" class="grid grid-cols-2 p-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+            <button role="tab" id="m-tab-register" aria-selected="true" aria-controls="m-panel-register" tabindex="0" type="button" onclick="switchMobileTab(&#39;register&#39;)" class="py-gutter-sm px-gutter-sm rounded-xs bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Inscreva-se</span>
+            </button>
+            <button role="tab" id="m-tab-login" aria-selected="false" aria-controls="m-panel-login" tabindex="-1" type="button" onclick="switchMobileTab(&#39;login&#39;)" class="py-gutter-sm px-gutter-sm rounded-xs text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Iniciar sessão</span>
+            </button>
+          </div>
+
+          <!-- Painel Cadastro -->
+          <div role="tabpanel" id="m-panel-register" aria-labelledby="m-tab-register" class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+              <span id="m-step-label" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Etapa 1 de 2 · Dados pessoais</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-5 h-1.5 rounded-full bg-light-primary"></span>
+                <span id="m-step-dot-2" class="w-5 h-1.5 rounded-full bg-light-outline-variant"></span>
+              </div>
+            </div>
+
+            <div id="m-step-1" class="flex flex-col gap-gutter-md">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nome completo</span>
+                <input type="text" placeholder="Ex.: Mariana Oliveira Santos" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Data de nascimento</span>
+                <input type="text" placeholder="DD/MM/AAAA" inputmode="numeric" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none tabular-nums">
+              </label>
+
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">WhatsApp</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">chat</span>
+                  <input type="tel" placeholder="(11) 99876-5432" inputmode="tel" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none tabular-nums">
+                </div>
+              </label>
+
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">E-mail</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                  <input type="email" placeholder="mariana@paroquia.org.br" inputmode="email" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                </div>
+              </label>
+
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="goMobileStep(2)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg">
+                <span data-design-text-token="label-lg">Continuar para função</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+
+            <!-- Etapa 2 Mobile -->
+            <div id="m-step-2" hidden class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Função na paróquia</span>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <button type="button" onclick="selectMobileRole(this)" class="m-role px-gutter-sm py-gutter-sm rounded-sm border border-light-primary bg-light-surface-container-low text-light-primary font-label text-label-md flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_note</span>
+                    <span data-design-text-token="label-md">Músico</span>
+                  </button>
+                  <button type="button" onclick="selectMobileRole(this)" class="m-role px-gutter-sm py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">cast</span>
+                    <span data-design-text-token="label-md">Pascom</span>
+                  </button>
+                  <button type="button" onclick="selectMobileRole(this)" class="m-role px-gutter-sm py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">desk</span>
+                    <span data-design-text-token="label-md">Secretaria</span>
+                  </button>
+                  <button type="button" onclick="selectMobileRole(this)" class="m-role px-gutter-sm py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">church</span>
+                    <span data-design-text-token="label-md">Pároco</span>
+                  </button>
+                  <button type="button" onclick="selectMobileRole(this)" class="m-role col-span-2 px-gutter-sm py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md flex items-center justify-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+                    <span data-design-text-token="label-md">Administrador</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-secondary mt-0.5" aria-hidden="true">verified_user</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Acesso liberado após aprovação do Administrador ou Líder de Paróquia.
+                </p>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" onclick="goMobileStep(1)" class="px-gutter-md py-gutter-sm min-h-[44px] rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Voltar</span>
+                </button>
+                <button type="button" class="flex-1 px-gutter-md py-gutter-sm min-h-[44px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Solicitar cadastro</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel Login -->
+          <div role="tabpanel" id="m-panel-login" aria-labelledby="m-tab-login" hidden class="flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">E-mail ou usuário</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                <input type="email" placeholder="seuemail@paroquia.org.br" inputmode="email" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </div>
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Senha</span>
+              <input type="password" placeholder="Digite sua senha" autocomplete="current-password" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </label>
+
+            <button type="button" onclick="window.location.href=&#39;../dashboard-mobile/PainelPrincipalMobile.html&#39;" class="w-full min-h-[44px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg"><span data-design-text-token="label-lg">Entrar na paróquia</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Figura do Salmo do Dia (Imagem Padrão ou Capa do Vídeo do YouTube) -->
+      <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcPXmw9uG1MH_6lUIZbQnhOlXkUWYK3feJ3wD523-jB5O5ILmlEnV4-OtuIic28op72edrRqS2hDcYAyP4KriU7A7BeicOqT3gku0QemC5d74LK6_fvJRxW07Ljss_Qp2twMjznuvsJF-iUMscxke53Ue28asyv7VLO3D4NJQOFXUTtTwrV7EZhtPT7p5SwdE9uhtfUbeE-iorvjxOFk9H8eym5lnMp6PwmTmA2gnFK2gQvYGNX-_iVIP-" alt="Salmo do Dia — Violão e hinário católico sobre banco de madeira" class="w-full h-40 object-cover" data-stitch-original-src="f88a3d4c20190194===../../images/parish_music_hero.jpg">
+          <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">music_note</span>
+            <span>Salmo do Dia · Sl 95(96)</span>
+          </span>
+          <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest/95 border border-light-outline-variant font-label text-label-sm text-light-primary" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_display</span>
+            <span>Capa do vídeo (YouTube)</span>
+          </span>
+        </div>
+        <div class="p-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Salmo do Dia · Sl 95(96)</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Padrão: Canção Nova</span>
+          </div>
+          <p class="font-headline text-title-md text-light-on-surface m-0" data-design-text-token="title-md">“R. Alegrem-se os céus e exulte a terra!”</p>
+          <a href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline pt-gutter-xs" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span>Ler salmo na Canção Nova</span>
+          </a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function switchMobileTab(tab) {
+      const regTab = document.getElementById('m-tab-register');
+      const logTab = document.getElementById('m-tab-login');
+      const regPanel = document.getElementById('m-panel-register');
+      const logPanel = document.getElementById('m-panel-login');
+
+      const activeCls = ['bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant'];
+      const inactiveCls = ['text-light-on-surface-variant'];
+
+      if (tab === 'register') {
+        regTab.setAttribute('aria-selected', 'true');
+        logTab.setAttribute('aria-selected', 'false');
+        regPanel.hidden = false;
+        logPanel.hidden = true;
+        regTab.classList.add(...activeCls);
+        regTab.classList.remove(...inactiveCls);
+        logTab.classList.remove(...activeCls);
+        logTab.classList.add(...inactiveCls);
+      } else {
+        logTab.setAttribute('aria-selected', 'true');
+        regTab.setAttribute('aria-selected', 'false');
+        logPanel.hidden = false;
+        regPanel.hidden = true;
+        logTab.classList.add(...activeCls);
+        logTab.classList.remove(...inactiveCls);
+        regTab.classList.remove(...activeCls);
+        regTab.classList.add(...inactiveCls);
+      }
+    }
+
+    function goMobileStep(step) {
+      const s1 = document.getElementById('m-step-1');
+      const s2 = document.getElementById('m-step-2');
+      const label = document.getElementById('m-step-label');
+      const dot2 = document.getElementById('m-step-dot-2');
+
+      if (step === 1) {
+        s1.hidden = false;
+        s2.hidden = true;
+        label.textContent = 'Etapa 1 de 2 · Dados pessoais';
+        dot2.classList.remove('bg-light-primary');
+        dot2.classList.add('bg-light-outline-variant');
+      } else {
+        s1.hidden = true;
+        s2.hidden = false;
+        label.textContent = 'Etapa 2 de 2 · Função na paróquia';
+        dot2.classList.remove('bg-light-outline-variant');
+        dot2.classList.add('bg-light-primary');
+      }
+    }
+
+    function selectMobileRole(btn) {
+      document.querySelectorAll('.m-role').forEach(el => {
+        el.classList.remove('border-light-primary', 'bg-light-surface-container-low', 'text-light-primary');
+        el.classList.add('border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+      });
+      btn.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+      btn.classList.add('border-light-primary', 'bg-light-surface-container-low', 'text-light-primary');
+    }
+  </script>
+
+
+</body></html>

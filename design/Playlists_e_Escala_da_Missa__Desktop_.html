@@ -1,0 +1,723 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harpa da Paróquia — Playlists e Escala da Missa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f2b27d0f5c48cdcd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0D9488',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#5F030A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7F1D1D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#003732',
+        'light-tertiary': '#00313E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00495B',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF7F5',
+        'light-on-background': '#241918',
+        'light-surface': '#FAF7F5',
+        'light-surface-dim': '#EAD5D3',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#F9E3E1',
+        'light-surface-container-highest': '#F3DEDC',
+        'light-on-surface': '#241918',
+        'light-surface-variant': '#FBDBD8',
+        'light-on-surface-variant': '#574240',
+        'light-outline': '#8A716F',
+        'light-outline-variant': '#DEC0BD',
+        'light-inverse-surface': '#3A2D2C',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AD',
+        'dark-primary': '#FFB3AD',
+        'dark-on-primary': '#65080D',
+        'dark-primary-container': '#7F1D1D',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#97CFE4',
+        'dark-on-tertiary': '#003543',
+        'dark-tertiary-container': '#00495B',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B1110',
+        'dark-on-background': '#F3DEDC',
+        'dark-surface': '#1B1110',
+        'dark-surface-dim': '#1B1110',
+        'dark-surface-bright': '#433635',
+        'dark-surface-container-lowest': '#150C0B',
+        'dark-surface-container-low': '#241918',
+        'dark-surface-container': '#281D1C',
+        'dark-surface-container-high': '#332726',
+        'dark-surface-container-highest': '#3F3230',
+        'dark-on-surface': '#F3DEDC',
+        'dark-surface-variant': '#574240',
+        'dark-on-surface-variant': '#DEC0BD',
+        'dark-outline': '#A58A88',
+        'dark-outline-variant': '#574240',
+        'dark-inverse-surface': '#F3DEDC',
+        'dark-inverse-on-surface': '#3A2D2C',
+        'dark-inverse-primary': '#A53936',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shell Superior do App -->
+    <header class="border-b border-light-outline-variant bg-light-surface-container-lowest sticky top-0 z-20">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../home-desktop/PaginaInicialDesktop.html" class="flex items-center gap-gutter-sm text-light-on-surface">
+            <span class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">music_note</span>
+            </span>
+            <span class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Harpa da Paróquia</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Paróquia Santo Antônio</span>
+            </span>
+          </a>
+
+          <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="../dashboard-desktop/PainelPrincipalDesktop.html" class="px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Início</a>
+            <a href="../cifras-desktop/CifrasDesktop.html" class="px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Cifras</a>
+            <a href="../playlists-desktop/PlaylistsDesktop.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-md" data-design-text-token="label-md">Playlists</a>
+            <a href="../liturgia-desktop/LiturgiaDesktop.html" class="px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Liturgia</a>
+            <a href="../projetor-desktop/ProjetorDesktop.html" class="px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Projetor</a>
+            <a href="../admin-desktop/AdminDesktop.html" class="px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Admin</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="showStatusBanner(&#39;2ª tela do projetor aberta com a playlist da missa.&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">cast</span>
+            <span data-design-text-token="label-md">Abrir projetor</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+            <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center" data-design-text-token="label-md">MO</span>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mariana Oliveira</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Líder de Equipe</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Banner de Feedback -->
+      <div id="playlist-status-banner" hidden class="p-gutter-md rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+          <span id="playlist-status-msg" class="font-label text-label-lg" data-design-text-token="label-lg">Ação concluída.</span>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;playlist-status-banner&#39;).hidden = true" class="font-label text-label-md underline" data-design-text-token="label-md">Fechar</button>
+      </div>
+
+      <!-- Cabeçalho da Página + Ações -->
+      <section class="flex flex-col gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-secondary" data-design-text-token="label-md">6º Dia na Oitava de Natal · Cor Litúrgica: Branco</span>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Playlists e Escala da Missa</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Monte a sequência dos 16 momentos litúrgicos, defina os tons da celebração e escale os músicos da equipe.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openDispatchModal()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">Enviar para equipe</span>
+            </button>
+
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openNewMassModal()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Nova missa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Seletor de Celebrações -->
+        <div role="tablist" aria-label="Celebrações programadas" class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" role="tab" aria-selected="true" onclick="selectMass(&#39;domingo&#39;, this)" class="mass-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-sm border border-light-primary bg-light-surface-container-low text-light-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+            <span data-design-text-token="label-md">Missa Dominical · Dom 19h00</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" onclick="selectMass(&#39;sabado&#39;, this)" class="mass-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+            <span data-design-text-token="label-md">Missa Vespertina · Sáb 18h00</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" onclick="selectMass(&#39;adoracao&#39;, this)" class="mass-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">volunteer_activism</span>
+            <span data-design-text-token="label-md">Adoração ao Santíssimo · Qui 20h00</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Grade Principal: Montagem da Playlist (8 col) + Escala da Missa (4 col) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Coluna Esquerda: Montagem da Playlist -->
+        <section class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="active-mass-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Missa Dominical · 19h00</h2>
+                <span id="active-mass-meta" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Matriz Santo Antônio · Equipe Santa Cecília · 9 cantos selecionados</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" id="singer-mode-btn" onclick="toggleSingerMode(this)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility_off</span>
+                  <span data-design-text-token="label-md">Modo cantor</span>
+                </button>
+
+                <button type="button" onclick="openSongPickerModal(null)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">playlist_add</span>
+                  <span data-design-text-token="label-md">Adicionar canto</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Lista Ordenada dos Momentos Litúrgicos -->
+            <div id="playlist-items-container" class="flex flex-col divide-y divide-light-outline-variant">
+              <!-- Itens renderizados via JS -->
+            </div>
+
+            <!-- Atalho para completar as 16 funções -->
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Momentos disponíveis nas 16 funções: Sinal da Cruz, Entrada da Bíblia, Amém, Paz, Pós-comunhão, Padroeiro, Extra.
+              </span>
+              <button type="button" onclick="openSongPickerModal(null)" class="font-label text-label-md text-light-primary underline" data-design-text-token="label-md">
+                + Incluir momento
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Coluna Direita: Escala da Missa e Envio -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+
+          <!-- Card: Escala da Missa -->
+          <section data-component-id="card-default" data-component-type="card" data-component-variant="default" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+              <div class="flex flex-col">
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Escala da Missa</h2>
+                <span id="roster-team-name" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Equipe Santa Cecília</span>
+              </div>
+              <span id="roster-count-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">5 escalados</span>
+            </div>
+
+            <div id="roster-list" class="flex flex-col gap-gutter-sm">
+              <!-- Membros renderizados via JS -->
+            </div>
+
+            <!-- Adicionar membro à escala -->
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Escalar mais um integrante</span>
+              <div class="flex items-center gap-gutter-xs">
+                <select id="add-roster-member" aria-label="Selecionar integrante" class="flex-1 min-h-[40px] px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-sm text-light-on-surface">
+                  <option value="João Pedro · Baixo">João Pedro · Baixo</option>
+                  <option value="Clara Souza · Violino">Clara Souza · Violino</option>
+                  <option value="Mateus Lima · Bateria/Cajón">Mateus Lima · Bateria/Cajón</option>
+                </select>
+                <button type="button" onclick="addRosterMember()" class="px-gutter-md py-gutter-xs min-h-[40px] rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-md" data-design-text-token="label-md">
+                  Escalar
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card: Ensaio e Comunicado Rápido -->
+          <section class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">campaign</span>
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Comunicado da Equipe</h2>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Aviso de ensaio ou orientação</span>
+              <textarea id="team-notice-text" rows="3" class="w-full p-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">Ensaio geral domingo às 18h00 no salão paroquial. Conferir tons da playlist antes de sair de casa.</textarea>
+            </label>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" onclick="sendTeamDispatch(&#39;WhatsApp&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm min-h-[40px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">WhatsApp</span>
+              </button>
+
+              <button type="button" onclick="sendTeamDispatch(&#39;E-mail&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm min-h-[40px] rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                <span data-design-text-token="label-md">E-mail</span>
+              </button>
+            </div>
+          </section>
+
+        </aside>
+      </div>
+    </main>
+
+    <!-- Modal: Escolher / Trocar Canto das 16 Funções -->
+    <div id="song-picker-modal" hidden class="fixed inset-0 z-30 bg-light-on-surface/40 flex items-center justify-center p-gutter-md">
+      <div class="w-full max-w-[600px] rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Escolher canto da biblioteca</h2>
+          <button type="button" onclick="document.getElementById(&#39;song-picker-modal&#39;).hidden = true" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Fechar</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Função na missa (16)</span>
+            <select id="picker-function" class="min-h-[40px] px-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+              <option>Entrada</option>
+              <option>Sinal da Cruz</option>
+              <option>Ato Penitencial</option>
+              <option>Glória</option>
+              <option>Entrada da Bíblia</option>
+              <option>Aclamação</option>
+              <option>Ofertório</option>
+              <option>Santo</option>
+              <option>Amém</option>
+              <option>Paz</option>
+              <option>Cordeiro</option>
+              <option>Comunhão</option>
+              <option>Pós-comunhão</option>
+              <option>Final</option>
+              <option>Padroeiro</option>
+              <option>Extra</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tom inicial</span>
+            <select id="picker-key" class="min-h-[40px] px-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface">
+              <option>C</option><option>D</option><option>E</option><option>F</option><option selected>G</option><option>A</option><option>Am</option><option>Em</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Selecionar música cifrada</span>
+          <select id="picker-song" class="min-h-[44px] px-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+            <option value="Eis-me aqui, Senhor|Pe. Zezinho">Eis-me aqui, Senhor — Pe. Zezinho</option>
+            <option value="Senhor, Tende Piedade|Comunidade Shalom">Senhor, Tende Piedade — Comunidade Shalom</option>
+            <option value="Glória a Deus nas Alturas|Eliana Ribeiro">Glória a Deus nas Alturas — Eliana Ribeiro</option>
+            <option value="Aleluia, A Minha Alma Abrirei|Comunidade Recado">Aleluia, A Minha Alma Abrirei — Comunidade Recado</option>
+            <option value="Sabes, Senhor|Pe. José Cândido">Sabes, Senhor — Pe. José Cândido</option>
+            <option value="Santo é o Senhor|Toca de Assis">Santo é o Senhor — Toca de Assis</option>
+            <option value="Cordeiro de Deus|Ministerio Adoração e Vida">Cordeiro de Deus — Adoração e Vida</option>
+            <option value="Sacramento da Comunhão|Diácono Nelsinho Corrêa">Sacramento da Comunhão — Diácono Nelsinho Corrêa</option>
+            <option value="Ide por Todo o Universo|Pe. Zezinho">Ide por Todo o Universo — Pe. Zezinho</option>
+            <option value="Santo Antônio, Rogai por Nós|Cantos da Paróquia">Santo Antônio, Rogai por Nós — Cantos da Paróquia</option>
+          </select>
+        </label>
+
+        <div class="flex justify-end gap-gutter-sm pt-gutter-sm">
+          <button type="button" onclick="document.getElementById(&#39;song-picker-modal&#39;).hidden = true" class="px-gutter-md py-gutter-sm min-h-[40px] rounded-sm border border-light-outline-variant font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Cancelar</button>
+          <button type="button" onclick="confirmSongPicker()" class="px-gutter-lg py-gutter-sm min-h-[40px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Confirmar na playlist</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Nova Missa -->
+    <div id="new-mass-modal" hidden class="fixed inset-0 z-30 bg-light-on-surface/40 flex items-center justify-center p-gutter-md">
+      <div class="w-full max-w-[520px] rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Nova Celebração / Playlist</h2>
+          <button type="button" onclick="document.getElementById(&#39;new-mass-modal&#39;).hidden = true" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Fechar</button>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nome da celebração e horário</span>
+          <input id="new-mass-name" type="text" placeholder="Ex.: Missa da Padroeira · Qua 19h30" class="min-h-[44px] px-gutter-md rounded-sm border border-light-outline-variant font-body text-body-md text-light-on-surface">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Equipe escalada</span>
+          <select id="new-mass-team" class="min-h-[44px] px-gutter-md rounded-sm border border-light-outline-variant font-body text-body-md text-light-on-surface">
+            <option>Equipe Santa Cecília</option>
+            <option>Equipe São Francisco</option>
+            <option>Coral Santo Antônio</option>
+          </select>
+        </label>
+        <div class="flex justify-end gap-gutter-sm">
+          <button type="button" onclick="document.getElementById(&#39;new-mass-modal&#39;).hidden = true" class="px-gutter-md py-gutter-sm min-h-[40px] rounded-sm border border-light-outline-variant font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Cancelar</button>
+          <button type="button" onclick="createMass()" class="px-gutter-lg py-gutter-sm min-h-[40px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Criar playlist</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Enviar Playlist e Escala -->
+    <div id="dispatch-modal" hidden class="fixed inset-0 z-30 bg-light-on-surface/40 flex items-center justify-center p-gutter-md">
+      <div class="w-full max-w-[540px] rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Enviar Playlist e Escala</h2>
+          <button type="button" onclick="document.getElementById(&#39;dispatch-modal&#39;).hidden = true" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Fechar</button>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          A mensagem identifica automaticamente a equipe escalada, os músicos por função, os tons definidos e o link das cifras.
+        </p>
+        <pre id="dispatch-preview" class="p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low font-body text-body-sm text-light-on-surface whitespace-pre-wrap m-0"></pre>
+        <div class="flex justify-end gap-gutter-sm">
+          <button type="button" onclick="sendTeamDispatch(&#39;E-mail&#39;); document.getElementById(&#39;dispatch-modal&#39;).hidden = true;" class="px-gutter-md py-gutter-sm min-h-[40px] rounded-sm border border-light-outline-variant font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Enviar por E-mail</button>
+          <button type="button" onclick="sendTeamDispatch(&#39;WhatsApp&#39;); document.getElementById(&#39;dispatch-modal&#39;).hidden = true;" class="px-gutter-lg py-gutter-sm min-h-[40px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Enviar no WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const NOTES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+    let singerMode = false;
+    let swapIndex = null;
+    let currentMassKey = 'domingo';
+
+    const MASS_DATA = {
+      domingo: {
+        title: 'Missa Dominical · 19h00',
+        meta: 'Matriz Santo Antônio · Equipe Santa Cecília',
+        team: 'Equipe Santa Cecília',
+        playlist: [
+          { fn: 'Entrada', title: 'Eis-me aqui, Senhor', author: 'Pe. Zezinho', key: 'G' },
+          { fn: 'Ato Penitencial', title: 'Senhor, Tende Piedade', author: 'Comunidade Shalom', key: 'Em' },
+          { fn: 'Glória', title: 'Glória a Deus nas Alturas', author: 'Eliana Ribeiro', key: 'D' },
+          { fn: 'Aclamação', title: 'Aleluia, A Minha Alma Abrirei', author: 'Comunidade Recado', key: 'C' },
+          { fn: 'Ofertório', title: 'Sabes, Senhor', author: 'Pe. José Cândido', key: 'G' },
+          { fn: 'Santo', title: 'Santo é o Senhor', author: 'Toca de Assis', key: 'A' },
+          { fn: 'Cordeiro', title: 'Cordeiro de Deus', author: 'Adoração e Vida', key: 'F' },
+          { fn: 'Comunhão', title: 'Sacramento da Comunhão', author: 'Diácono Nelsinho Corrêa', key: 'D' },
+          { fn: 'Final', title: 'Ide por Todo o Universo', author: 'Pe. Zezinho', key: 'G' }
+        ],
+        roster: [
+          { role: 'Voz principal', name: 'Mariana Oliveira', status: 'Confirmado' },
+          { role: 'Violão', name: 'Lucas Ferreira', status: 'Confirmado' },
+          { role: 'Teclado', name: 'Beatriz Santos', status: 'Confirmado' },
+          { role: 'Salmista', name: 'Ana Paula Costa', status: 'Aguardando' },
+          { role: 'Projeção Pascom', name: 'Rafael Mendes', status: 'Confirmado' }
+        ]
+      },
+      sabado: {
+        title: 'Missa Vespertina · 18h00',
+        meta: 'Capela São José · Equipe São Francisco',
+        team: 'Equipe São Francisco',
+        playlist: [
+          { fn: 'Entrada', title: 'Eis-me aqui, Senhor', author: 'Pe. Zezinho', key: 'F' },
+          { fn: 'Ato Penitencial', title: 'Senhor, Tende Piedade', author: 'Comunidade Shalom', key: 'Dm' },
+          { fn: 'Ofertório', title: 'Sabes, Senhor', author: 'Pe. José Cândido', key: 'F' },
+          { fn: 'Santo', title: 'Santo é o Senhor', author: 'Toca de Assis', key: 'G' },
+          { fn: 'Comunhão', title: 'Sacramento da Comunhão', author: 'Diácono Nelsinho Corrêa', key: 'C' },
+          { fn: 'Final', title: 'Santo Antônio, Rogai por Nós', author: 'Cantos da Paróquia', key: 'G' }
+        ],
+        roster: [
+          { role: 'Voz e Violão', name: 'Gabriel Rocha', status: 'Confirmado' },
+          { role: 'Voz', name: 'Fernanda Alves', status: 'Confirmado' },
+          { role: 'Salmista', name: 'Juliana Prado', status: 'Confirmado' },
+          { role: 'Projeção Pascom', name: 'Tiago Nunes', status: 'Aguardando' }
+        ]
+      },
+      adoracao: {
+        title: 'Adoração ao Santíssimo · 20h00',
+        meta: 'Matriz Santo Antônio · Equipe Santa Cecília',
+        team: 'Equipe Santa Cecília',
+        playlist: [
+          { fn: 'Entrada', title: 'Tão Sublime Sacramento', author: 'Canto Tradicional', key: 'D' },
+          { fn: 'Extra', title: 'Sacramento da Comunhão', author: 'Diácono Nelsinho Corrêa', key: 'D' },
+          { fn: 'Final', title: 'Bendito, Louvado Seja', author: 'Canto Tradicional', key: 'G' }
+        ],
+        roster: [
+          { role: 'Voz principal', name: 'Mariana Oliveira', status: 'Confirmado' },
+          { role: 'Teclado', name: 'Beatriz Santos', status: 'Confirmado' },
+          { role: 'Projeção Pascom', name: 'Rafael Mendes', status: 'Confirmado' }
+        ]
+      }
+    };
+
+    function renderMass() {
+      const data = MASS_DATA[currentMassKey];
+      document.getElementById('active-mass-title').textContent = data.title;
+      document.getElementById('active-mass-meta').textContent = data.meta + ' · ' + data.playlist.length + ' cantos selecionados';
+      document.getElementById('roster-team-name').textContent = data.team;
+      document.getElementById('roster-count-badge').textContent = data.roster.length + ' escalados';
+
+      const container = document.getElementById('playlist-items-container');
+      container.innerHTML = data.playlist.map((item, idx) => `
+        <div class="py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-[240px] flex-1">
+            <div class="flex flex-col">
+              <button type="button" onclick="moveItem(${idx}, -1)" aria-label="Subir" class="text-light-on-surface-variant hover:text-light-primary leading-none">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">keyboard_arrow_up</span>
+              </button>
+              <button type="button" onclick="moveItem(${idx}, 1)" aria-label="Descer" class="text-light-on-surface-variant hover:text-light-primary leading-none">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">keyboard_arrow_down</span>
+              </button>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md shrink-0" data-design-text-token="label-md">${item.fn}</span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">${item.title}</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${item.author}</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            ${singerMode ? '' : `
+              <div class="inline-flex items-center rounded-sm border border-light-outline-variant bg-light-surface-container-low">
+                <button type="button" onclick="transposeItem(${idx}, -1)" class="px-gutter-sm py-gutter-xs min-h-[36px] font-label text-label-md text-light-on-surface hover:bg-light-surface-container" data-design-text-token="label-md">-½</button>
+                <span class="px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-primary tabular-nums border-x border-light-outline-variant" data-design-text-token="mono-md">Tom: ${item.key}</span>
+                <button type="button" onclick="transposeItem(${idx}, 1)" class="px-gutter-sm py-gutter-xs min-h-[36px] font-label text-label-md text-light-on-surface hover:bg-light-surface-container" data-design-text-token="label-md">+½</button>
+              </div>
+            `}
+            <button type="button" onclick="openSongPickerModal(${idx})" class="px-gutter-sm py-gutter-xs min-h-[36px] rounded-sm border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="label-md">Trocar</button>
+            <button type="button" onclick="removeItem(${idx})" aria-label="Remover canto" class="p-gutter-xs min-h-[36px] rounded-sm text-light-on-surface-variant hover:text-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      const rosterEl = document.getElementById('roster-list');
+      rosterEl.innerHTML = data.roster.map((m, idx) => `
+        <div class="p-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">${m.name}</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${m.role}</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ${m.status === 'Confirmado' ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-surface-container text-light-primary'}" data-design-text-token="label-sm">${m.status}</span>
+            <button type="button" onclick="removeRoster(${idx})" aria-label="Remover da escala" class="text-light-on-surface-variant hover:text-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectMass(key, btn) {
+      currentMassKey = key;
+      document.querySelectorAll('.mass-tab').forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.classList.remove('border-light-primary', 'bg-light-surface-container-low', 'text-light-primary');
+        t.classList.add('border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface-variant');
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface-variant');
+      btn.classList.add('border-light-primary', 'bg-light-surface-container-low', 'text-light-primary');
+      renderMass();
+    }
+
+    function transposeItem(idx, delta) {
+      const item = MASS_DATA[currentMassKey].playlist[idx];
+      const minor = item.key.endsWith('m');
+      const root = minor ? item.key.slice(0, -1) : item.key;
+      const curIdx = NOTES.indexOf(root);
+      const nextRoot = NOTES[((curIdx === -1 ? 0 : curIdx) + delta + 12) % 12];
+      item.key = nextRoot + (minor ? 'm' : '');
+      renderMass();
+    }
+
+    function moveItem(idx, dir) {
+      const list = MASS_DATA[currentMassKey].playlist;
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      const tmp = list[idx];
+      list[idx] = list[target];
+      list[target] = tmp;
+      renderMass();
+    }
+
+    function removeItem(idx) {
+      MASS_DATA[currentMassKey].playlist.splice(idx, 1);
+      renderMass();
+    }
+
+    function toggleSingerMode(btn) {
+      singerMode = !singerMode;
+      btn.querySelector('span:last-child').textContent = singerMode ? 'Mostrar tons' : 'Modo cantor';
+      renderMass();
+    }
+
+    function openSongPickerModal(idx) {
+      swapIndex = idx;
+      if (idx !== null) {
+        const current = MASS_DATA[currentMassKey].playlist[idx];
+        document.getElementById('picker-function').value = current.fn;
+      }
+      document.getElementById('song-picker-modal').hidden = false;
+    }
+
+    function confirmSongPicker() {
+      const fn = document.getElementById('picker-function').value;
+      const key = document.getElementById('picker-key').value;
+      const [title, author] = document.getElementById('picker-song').value.split('|');
+      const entry = { fn, title, author, key };
+      if (swapIndex !== null) {
+        MASS_DATA[currentMassKey].playlist[swapIndex] = entry;
+      } else {
+        MASS_DATA[currentMassKey].playlist.push(entry);
+      }
+      document.getElementById('song-picker-modal').hidden = true;
+      renderMass();
+      showStatusBanner('Playlist atualizada com "' + title + '" (' + fn + ').');
+    }
+
+    function addRosterMember() {
+      const val = document.getElementById('add-roster-member').value;
+      const [name, role] = val.split(' · ');
+      MASS_DATA[currentMassKey].roster.push({ role, name, status: 'Aguardando' });
+      renderMass();
+      showStatusBanner(name + ' adicionado(a) à escala da missa.');
+    }
+
+    function removeRoster(idx) {
+      MASS_DATA[currentMassKey].roster.splice(idx, 1);
+      renderMass();
+    }
+
+    function openNewMassModal() {
+      document.getElementById('new-mass-modal').hidden = false;
+    }
+
+    function createMass() {
+      const name = document.getElementById('new-mass-name').value.trim() || 'Missa Especial · 19h30';
+      const team = document.getElementById('new-mass-team').value;
+      MASS_DATA[currentMassKey].title = name;
+      MASS_DATA[currentMassKey].team = team;
+      MASS_DATA[currentMassKey].meta = 'Paróquia Santo Antônio · ' + team;
+      document.getElementById('new-mass-modal').hidden = true;
+      renderMass();
+      showStatusBanner('Nova celebração "' + name + '" criada.');
+    }
+
+    function openDispatchModal() {
+      const data = MASS_DATA[currentMassKey];
+      const notice = document.getElementById('team-notice-text').value.trim();
+      const lines = [
+        '*' + data.team + ' — ' + data.title + '*',
+        '',
+        'Escala: ' + data.roster.map(r => r.name + ' (' + r.role + ')').join(', '),
+        '',
+        'Playlist:',
+        ...data.playlist.map((p, i) => (i + 1) + '. ' + p.fn + ': ' + p.title + ' [Tom: ' + p.key + ']'),
+        '',
+        'Aviso: ' + notice
+      ];
+      document.getElementById('dispatch-preview').textContent = lines.join('\n');
+      document.getElementById('dispatch-modal').hidden = false;
+    }
+
+    function sendTeamDispatch(channel) {
+      const data = MASS_DATA[currentMassKey];
+      showStatusBanner('Playlist e escala enviadas via ' + channel + ' para ' + data.team + '.');
+    }
+
+    function showStatusBanner(msg) {
+      document.getElementById('playlist-status-msg').textContent = msg;
+      document.getElementById('playlist-status-banner').hidden = false;
+    }
+
+    renderMass();
+  </script>
+
+
+</body></html>

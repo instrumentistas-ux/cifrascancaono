@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #5f030a;
+  --brand-primary-container: #7f1d1d;
+  --brand-secondary: #006a61;
+  --brand-secondary-container: #86f2e4;
+  --brand-on-secondary-container: #003732;
+}
+
+@theme inline {
+  --color-accent: #0d9488;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+
+  --color-light-primary: var(--brand-primary);
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: var(--brand-primary-container);
+  --color-light-on-primary-container: #ffffff;
+  --color-light-secondary: var(--brand-secondary);
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: var(--brand-secondary-container);
+  --color-light-on-secondary-container: var(--brand-on-secondary-container);
+  --color-light-tertiary: #00313e;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #00495b;
+  --color-light-on-tertiary-container: #ffffff;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #faf7f5;
+  --color-light-on-background: #241918;
+  --color-light-surface: #faf7f5;
+  --color-light-surface-dim: #ead5d3;
+  --color-light-surface-bright: #fff8f7;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #fff0ef;
+  --color-light-surface-container: #ffe9e7;
+  --color-light-surface-container-high: #f9e3e1;
+  --color-light-surface-container-highest: #f3dedc;
+  --color-light-on-surface: #241918;
+  --color-light-surface-variant: #fbdbd8;
+  --color-light-on-surface-variant: #574240;
+  --color-light-outline: #8a716f;
+  --color-light-outline-variant: #dec0bd;
+  --color-light-inverse-surface: #3a2d2c;
+  --color-light-inverse-on-surface: #ffedeb;
+  --color-light-inverse-primary: #ffb3ad;
+
+  --color-dark-primary: #ffb3ad;
+  --color-dark-on-primary: #65080d;
+  --color-dark-primary-container: #7f1d1d;
+  --color-dark-on-primary-container: #ffffff;
+  --color-dark-secondary: #6bd8cb;
+  --color-dark-on-secondary: #003732;
+  --color-dark-secondary-container: #29a195;
+  --color-dark-on-secondary-container: #001d1a;
+  --color-dark-tertiary: #97cfe4;
+  --color-dark-on-tertiary: #003543;
+  --color-dark-tertiary-container: #00495b;
+  --color-dark-on-tertiary-container: #ffffff;
+  --color-dark-error: #ffb4ab;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000a;
+  --color-dark-on-error-container: #ffdad6;
+  --color-dark-background: #1b1110;
+  --color-dark-on-background: #f3dedc;
+  --color-dark-surface: #1b1110;
+  --color-dark-surface-dim: #1b1110;
+  --color-dark-surface-bright: #433635;
+  --color-dark-surface-container-lowest: #150c0b;
+  --color-dark-surface-container-low: #241918;
+  --color-dark-surface-container: #281d1c;
+  --color-dark-surface-container-high: #332726;
+  --color-dark-surface-container-highest: #3f3230;
+  --color-dark-on-surface: #f3dedc;
+  --color-dark-surface-variant: #574240;
+  --color-dark-on-surface-variant: #dec0bd;
+  --color-dark-outline: #a58a88;
+  --color-dark-outline-variant: #574240;
+  --color-dark-inverse-surface: #f3dedc;
+  --color-dark-inverse-on-surface: #3a2d2c;
+  --color-dark-inverse-primary: #a53936;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-headline: var(--font-fraunces), Georgia, serif;
+  --font-title: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-body: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-label: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background-color: #faf7f5;
+    color: #241918;
+    font-family: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}

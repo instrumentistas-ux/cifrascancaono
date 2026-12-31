@@ -1,0 +1,6 @@
+{
+  "name": "Harpa da Paróquia",
+  "description": "Plataforma paroquial para cifras católicas com transposição de tom e modo cantor, playlists e escalas de missa, liturgia diária e projeção em segunda tela para a assembleia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

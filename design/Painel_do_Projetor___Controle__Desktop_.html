@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harpa da Paróquia — Painel do Projetor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f2b27d0f5c48cdcd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0D9488',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#5F030A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7F1D1D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#003732',
+        'light-tertiary': '#00313E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00495B',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF7F5',
+        'light-on-background': '#241918',
+        'light-surface': '#FAF7F5',
+        'light-surface-dim': '#EAD5D3',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#F9E3E1',
+        'light-surface-container-highest': '#F3DEDC',
+        'light-on-surface': '#241918',
+        'light-surface-variant': '#FBDBD8',
+        'light-on-surface-variant': '#574240',
+        'light-outline': '#8A716F',
+        'light-outline-variant': '#DEC0BD',
+        'light-inverse-surface': '#3A2D2C',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AD',
+        'dark-primary': '#FFB3AD',
+        'dark-on-primary': '#65080D',
+        'dark-primary-container': '#7F1D1D',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#97CFE4',
+        'dark-on-tertiary': '#003543',
+        'dark-tertiary-container': '#00495B',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B1110',
+        'dark-on-background': '#F3DEDC',
+        'dark-surface': '#1B1110',
+        'dark-surface-dim': '#1B1110',
+        'dark-surface-bright': '#433635',
+        'dark-surface-container-lowest': '#150C0B',
+        'dark-surface-container-low': '#241918',
+        'dark-surface-container': '#281D1C',
+        'dark-surface-container-high': '#332726',
+        'dark-surface-container-highest': '#3F3230',
+        'dark-on-surface': '#F3DEDC',
+        'dark-surface-variant': '#574240',
+        'dark-on-surface-variant': '#DEC0BD',
+        'dark-outline': '#A58A88',
+        'dark-outline-variant': '#574240',
+        'dark-inverse-surface': '#F3DEDC',
+        'dark-inverse-on-surface': '#3A2D2C',
+        'dark-inverse-primary': '#A53936',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shell Superior do App (idêntico ao Painel Principal) -->
+    <header class="border-b border-light-outline-variant bg-light-surface-container-lowest sticky top-0 z-20">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../home-desktop/PaginaInicialDesktop.html" class="flex items-center gap-gutter-sm text-light-on-surface">
+            <span class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">music_note</span>
+            </span>
+            <span class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Harpa da Paróquia</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Paróquia Santo Antônio</span>
+            </span>
+          </a>
+
+          <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="../dashboard-desktop/PainelPrincipalDesktop.html" class="px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Início</a>
+            <a href="../cifras-desktop/CifrasDesktop.html" class="px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Cifras</a>
+            <a href="../playlists-desktop/PlaylistsDesktop.html" class="px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Playlists</a>
+            <a href="../liturgia-desktop/LiturgiaDesktop.html" class="px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Liturgia</a>
+            <a href="../projetor-desktop/ProjetorDesktop.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-md" data-design-text-token="label-md">Projetor</a>
+            <a href="../admin-desktop/AdminDesktop.html" class="px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Admin</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">cast_connected</span>
+            <span>2ª Tela Ativa</span>
+          </span>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+            <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center" data-design-text-token="label-md">MO</span>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mariana Oliveira</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pascom · Líder</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Cabeçalho da Página -->
+      <section class="flex flex-wrap items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Controle do Projetor</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Envie somente as letras das músicas, leituras da Canção Nova ou avisos da Pascom para a segunda tela da assembleia.
+          </p>
+        </div>
+
+        <button type="button" onclick="setLivePreview(&#39;Paz e bem&#39;, &#39;Paróquia Santo Antônio · Missa das 19h00&#39;, &#39;Aviso fixo&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-lg">Abrir 2ª tela</span>
+        </button>
+      </section>
+
+      <!-- Grade: Fontes de Projeção (7 col) + Prévia Ao Vivo da 2ª Tela (5 col) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Coluna Esquerda: Abas de Controle (Letras, Liturgia, Comunicados) -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+            <div role="tablist" aria-label="Fontes do projetor" class="grid grid-cols-3 p-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+              <button role="tab" id="proj-tab-letras" aria-selected="true" aria-controls="proj-panel-letras" type="button" onclick="switchProjTab(&#39;letras&#39;)" class="py-gutter-sm px-gutter-sm rounded-xs bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Letras</span>
+              </button>
+              <button role="tab" id="proj-tab-liturgia" aria-selected="false" aria-controls="proj-panel-liturgia" type="button" onclick="switchProjTab(&#39;liturgia&#39;)" class="py-gutter-sm px-gutter-sm rounded-xs text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Liturgia</span>
+              </button>
+              <button role="tab" id="proj-tab-avisos" aria-selected="false" aria-controls="proj-panel-avisos" type="button" onclick="switchProjTab(&#39;avisos&#39;)" class="py-gutter-sm px-gutter-sm rounded-xs text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Comunicados</span>
+              </button>
+            </div>
+
+            <!-- Painel 4a: Somente Letras das Músicas -->
+            <div role="tabpanel" id="proj-panel-letras" aria-labelledby="proj-tab-letras" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+                <div class="flex flex-col">
+                  <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Letras do Banco de Cifras</h2>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">As cifras são removidas automaticamente na 2ª tela.</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col divide-y divide-light-outline-variant">
+                <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Entrada</span>
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Eis-me aqui, Senhor</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Eis-me aqui, Senhor, para fazer a Tua vontade...</span>
+                  </div>
+                  <button type="button" onclick="setLivePreview(&#39;Eis-me aqui, Senhor&#39;, &#39;Eis-me aqui, Senhor, para fazer a Tua vontade, para viver no Teu amor e caminhar com o Teu povo em comunhão.&#39;, &#39;Música · Entrada&#39;)" class="px-gutter-md py-gutter-sm min-h-[40px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container" data-design-text-token="label-md">Projeção</button>
+                </div>
+
+                <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Aclamação</span>
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Aleluia, Brilhou a Luz</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Aleluia, aleluia, aleluia! Um dia sagrado brilhou...</span>
+                  </div>
+                  <button type="button" onclick="setLivePreview(&#39;Aleluia, Brilhou a Luz&#39;, &#39;Aleluia, aleluia, aleluia! Um dia sagrado brilhou para nós.&#39;, &#39;Música · Aclamação&#39;)" class="px-gutter-md py-gutter-sm min-h-[40px] rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low" data-design-text-token="label-md">Projeção</button>
+                </div>
+
+                <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Comunhão</span>
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pão da Vida</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Eu sou o Pão da Vida, quem vem a Mim...</span>
+                  </div>
+                  <button type="button" onclick="setLivePreview(&#39;Pão da Vida&#39;, &#39;Eu sou o Pão da Vida, quem vem a Mim não terá mais fome e viverá para sempre.&#39;, &#39;Música · Comunhão&#39;)" class="px-gutter-md py-gutter-sm min-h-[40px] rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low" data-design-text-token="label-md">Projeção</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Painel 4b: Liturgia Diária (Canção Nova) -->
+            <div role="tabpanel" id="proj-panel-liturgia" aria-labelledby="proj-tab-liturgia" hidden class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-secondary" data-design-text-token="label-md">Liturgia Diária · Canção Nova</span>
+                  <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">6º Dia na Oitava de Natal · Branco</h2>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div class="p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">1ª Leitura (1Jo 2,12-17)</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    Eu vos escrevo, filhinhos: os vossos pecados foram perdoados por meio do seu nome. Ora, o mundo passa, mas aquele que faz a vontade de Deus permanece para sempre.
+                  </p>
+                  <button type="button" onclick="setLivePreview(&#39;1ª Leitura · 1Jo 2,12-17&#39;, &#39;Eu vos escrevo, filhinhos: os vossos pecados foram perdoados por meio do seu nome. Aquele que faz a vontade de Deus permanece para sempre.&#39;, &#39;Liturgia Diária&#39;)" class="self-start px-gutter-md py-gutter-xs min-h-[36px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Projeção</button>
+                </div>
+
+                <div class="p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Salmo Responsorial · Sl 95(96)</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    R. O céu se rejubile e exulte a terra! Ó família das nações, dai ao Senhor poder e glória.
+                  </p>
+                  <button type="button" onclick="setLivePreview(&#39;Salmo Responsorial · Sl 95(96)&#39;, &#39;O céu se rejubile e exulte a terra!&#39;, &#39;Liturgia Diária&#39;)" class="self-start px-gutter-md py-gutter-xs min-h-[36px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Projeção</button>
+                </div>
+
+                <div class="p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Evangelho (Lc 2,36-40)</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    Naquele tempo, havia também uma profetisa, chamada Ana. O menino crescia e tornava-se forte, cheio de sabedoria; e a graça de Deus estava com ele.
+                  </p>
+                  <button type="button" onclick="setLivePreview(&#39;Evangelho · Lc 2,36-40&#39;, &#39;O menino crescia e tornava-se forte, cheio de sabedoria; e a graça de Deus estava com ele.&#39;, &#39;Liturgia Diária&#39;)" class="self-start px-gutter-md py-gutter-xs min-h-[36px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Projeção</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Painel 4c: Comunicados da Pascom (Imagem + Aviso Fixo + Aviso Livre) -->
+            <div role="tabpanel" id="proj-panel-avisos" aria-labelledby="proj-tab-avisos" hidden class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-gutter-sm" data-design-text-token="title-lg">Comunicados da Pascom</h2>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Link da imagem para projeção</span>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <input type="url" placeholder="https://paroquia.org.br/aviso-natal.jpg" class="flex-1 min-h-[44px] px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+                  <label class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface">
+                    <input type="checkbox" checked class="rounded-xs border-light-outline-variant text-light-primary focus:ring-light-primary">
+                    <span data-design-text-token="label-md">Fixar imagem</span>
+                  </label>
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Aviso fixo (pano de fundo alternado)</span>
+                <input id="fixed-notice-input" type="text" value="Paróquia Santo Antônio · Dízimo é partilha e gratidão" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Aviso livre para projetar agora</span>
+                <textarea id="free-notice-input" rows="3" placeholder="Escreva o aviso para a assembleia..." class="w-full p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface">Inscrições abertas para a catequese de adultos na secretaria paroquial após a missa.</textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" onclick="setLivePreview(&#39;Aviso Paroquial&#39;, document.getElementById(&#39;free-notice-input&#39;).value, &#39;Comunicado Pascom&#39;)" class="px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">Projetar aviso</button>
+                <button type="button" onclick="setLivePreview(&#39;Aviso Fixo&#39;, document.getElementById(&#39;fixed-notice-input&#39;).value, &#39;Fundo alternado&#39;)" class="px-gutter-md py-gutter-sm min-h-[44px] rounded-sm border border-light-outline-variant text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Alternar com aviso fixo</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Coluna Direita: Prévia Ao Vivo da 2ª Tela (5 col) -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Prévia da 2ª Tela</span>
+              <span id="live-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Música · Entrada</span>
+            </header>
+
+            <!-- Tela Escura da Assembleia -->
+            <div class="aspect-video rounded-sm bg-dark-surface text-dark-on-surface p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm border border-dark-outline-variant">
+              <span id="live-title" class="font-label text-label-md text-dark-secondary" data-design-text-token="label-md">Eis-me aqui, Senhor</span>
+              <p id="live-body" class="font-headline text-title-lg text-dark-on-surface text-balance" data-design-text-token="title-lg">
+                Eis-me aqui, Senhor, para fazer a Tua vontade, para viver no Teu amor e caminhar com o Teu povo em comunhão.
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sem cifras visíveis para a assembleia</span>
+              <button type="button" onclick="setLivePreview(&#39;Tela em repouso&#39;, &#39;Paróquia Santo Antônio · Sejam bem-vindos&#39;, &#39;Em espera&#39;)" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Limpar tela</button>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function switchProjTab(tab) {
+      const tabs = ['letras', 'liturgia', 'avisos'];
+      const activeCls = ['bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant'];
+      const inactiveCls = ['text-light-on-surface-variant'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('proj-tab-' + t);
+        const panel = document.getElementById('proj-panel-' + t);
+        if (t === tab) {
+          btn.setAttribute('aria-selected', 'true');
+          panel.hidden = false;
+          btn.classList.add(...activeCls);
+          btn.classList.remove(...inactiveCls);
+        } else {
+          btn.setAttribute('aria-selected', 'false');
+          panel.hidden = true;
+          btn.classList.remove(...activeCls);
+          btn.classList.add(...inactiveCls);
+        }
+      });
+    }
+
+    function setLivePreview(title, body, badge) {
+      document.getElementById('live-title').textContent = title;
+      document.getElementById('live-body').textContent = body;
+      document.getElementById('live-badge').textContent = badge;
+    }
+  </script>
+
+
+</body></html>

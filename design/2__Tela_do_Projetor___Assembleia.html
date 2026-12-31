@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2ª Tela do Projetor — Assembleia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f2b27d0f5c48cdcd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0D9488',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#5F030A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7F1D1D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#003732',
+        'light-tertiary': '#00313E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00495B',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF7F5',
+        'light-on-background': '#241918',
+        'light-surface': '#FAF7F5',
+        'light-surface-dim': '#EAD5D3',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#F9E3E1',
+        'light-surface-container-highest': '#F3DEDC',
+        'light-on-surface': '#241918',
+        'light-surface-variant': '#FBDBD8',
+        'light-on-surface-variant': '#574240',
+        'light-outline': '#8A716F',
+        'light-outline-variant': '#DEC0BD',
+        'light-inverse-surface': '#3A2D2C',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AD',
+        'dark-primary': '#FFB3AD',
+        'dark-on-primary': '#65080D',
+        'dark-primary-container': '#7F1D1D',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#97CFE4',
+        'dark-on-tertiary': '#003543',
+        'dark-tertiary-container': '#00495B',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B1110',
+        'dark-on-background': '#F3DEDC',
+        'dark-surface': '#1B1110',
+        'dark-surface-dim': '#1B1110',
+        'dark-surface-bright': '#433635',
+        'dark-surface-container-lowest': '#150C0B',
+        'dark-surface-container-low': '#241918',
+        'dark-surface-container': '#281D1C',
+        'dark-surface-container-high': '#332726',
+        'dark-surface-container-highest': '#3F3230',
+        'dark-on-surface': '#F3DEDC',
+        'dark-surface-variant': '#574240',
+        'dark-on-surface-variant': '#DEC0BD',
+        'dark-outline': '#A58A88',
+        'dark-outline-variant': '#574240',
+        'dark-inverse-surface': '#F3DEDC',
+        'dark-inverse-on-surface': '#3A2D2C',
+        'dark-inverse-primary': '#A53936',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between p-gutter-xl">
+
+    <!-- Topo Discreto da Paróquia -->
+    <header class="flex items-center justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded-sm bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_note</span>
+        </span>
+        <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Paróquia Santo Antônio</span>
+      </div>
+
+      <span id="stage-category" class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-secondary font-label text-label-md" data-design-text-token="label-md">
+        Entrada · Somente letra
+      </span>
+    </header>
+
+    <!-- Área Central de Projeção para a Assembleia -->
+    <main class="flex-1 flex flex-col items-center justify-center text-center max-w-4xl mx-auto py-section gap-gutter-lg">
+      <h1 id="stage-title" class="font-headline text-headline-lg text-dark-secondary" data-design-text-token="headline-lg">
+        Eis-me aqui, Senhor
+      </h1>
+
+      <p id="stage-content" class="font-headline text-display-lg text-dark-on-surface text-balance" data-design-text-token="display-lg">
+        Eis-me aqui, Senhor, para fazer a Tua vontade, para viver no Teu amor e caminhar com o Teu povo em comunhão.
+      </p>
+    </main>
+
+    <!-- Rodapé Discreto + Alternância de Demonstração -->
+    <footer class="border-t border-dark-outline-variant pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+        2ª Tela da Assembleia · Projeção sem cifras
+      </span>
+
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <button type="button" onclick="showStage(&#39;Entrada · Somente letra&#39;, &#39;Eis-me aqui, Senhor&#39;, &#39;Eis-me aqui, Senhor, para fazer a Tua vontade, para viver no Teu amor e caminhar com o Teu povo em comunhão.&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-label text-label-md" data-design-text-token="label-md">Letra</button>
+        <button type="button" onclick="showStage(&#39;Liturgia Diária · Canção Nova&#39;, &#39;Salmo Responsorial · Sl 95(96)&#39;, &#39;O céu se rejubile e exulte a terra!&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-label text-label-md" data-design-text-token="label-md">Salmo</button>
+        <button type="button" onclick="showStage(&#39;Comunicado Pascom · Aviso Fixo&#39;, &#39;Aviso Paroquial&#39;, &#39;Inscrições abertas para a catequese de adultos na secretaria paroquial após a missa.&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-label text-label-md" data-design-text-token="label-md">Aviso</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function showStage(category, title, content) {
+      document.getElementById('stage-category').textContent = category;
+      document.getElementById('stage-title').textContent = title;
+      document.getElementById('stage-content').textContent = content;
+    }
+  </script>
+
+
+</body></html>

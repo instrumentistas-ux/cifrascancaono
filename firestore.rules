@@ -1,0 +1,427 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Global Primitives & RBAC Helpers
+    // ------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() &&
+        request.auth.token.email is string &&
+        request.auth.token.email.lower() == 'cantorescn@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        isBootstrappedAdmin() ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isActiveMember() {
+      return isVerified() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'active';
+    }
+
+    function isValidRole(role) {
+      return role is string && role in [
+        'Músico',
+        'Líder de Equipe',
+        'Líder de Paróquia',
+        'Pascom',
+        'Secretaria',
+        'Pároco',
+        'Admin'
+      ];
+    }
+
+    function isValidSafeUrl(url) {
+      return url is string &&
+        url.size() <= 1000 &&
+        (url == '' || url.matches('^https?://.*'));
+    }
+
+    // ------------------------------------------------------------------
+    // Entity Validation Blueprints (Anti-Update-Gap)
+    // ------------------------------------------------------------------
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['email', 'role', 'grantedBy', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'role', 'grantedBy', 'createdAt']) &&
+        data.email is string && data.email.size() > 0 && data.email.size() <= 200 &&
+        data.role == 'Admin' &&
+        data.grantedBy is string && data.grantedBy == request.auth.uid && data.grantedBy.size() <= 128 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'name', 'initials', 'email', 'role', 'team', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'name', 'initials', 'email', 'role', 'team', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.initials is string && data.initials.size() >= 1 && data.initials.size() <= 4 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        isValidRole(data.role) &&
+        data.team is string && data.team.size() <= 120 &&
+        data.status is string && data.status in ['pending', 'active', 'rejected'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRegistrationRequest(data) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'birthDate', 'email', 'whatsapp',
+          'requestedRole', 'assignedRole', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'name', 'birthDate', 'email', 'whatsapp',
+          'requestedRole', 'assignedRole', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.birthDate is string && data.birthDate.size() <= 20 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        data.whatsapp is string && data.whatsapp.size() <= 32 &&
+        isValidRole(data.requestedRole) &&
+        isValidRole(data.assignedRole) &&
+        data.status is string && data.status in ['pending', 'approved', 'rejected'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSong(data) {
+      return data.keys().hasAll([
+          'title', 'author', 'liturgicalFunction', 'key',
+          'formatLabel', 'lines', 'approved', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'author', 'liturgicalFunction', 'key',
+          'formatLabel', 'lines', 'approved', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.author is string && data.author.size() <= 120 &&
+        data.liturgicalFunction is string && data.liturgicalFunction.size() >= 1 && data.liturgicalFunction.size() <= 80 &&
+        data.key is string && data.key.size() >= 1 && data.key.size() <= 12 &&
+        data.formatLabel is string && data.formatLabel.size() <= 60 &&
+        data.lines is list && data.lines.size() > 0 && data.lines.size() <= 150 && data.lines[0] is map &&
+        data.approved is bool &&
+        isValidId(data.ownerId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMass(data) {
+      return data.keys().hasAll([
+          'tabLabel', 'title', 'location', 'team', 'noticeText',
+          'playlist', 'roster', 'isPublic', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'tabLabel', 'title', 'location', 'team', 'noticeText',
+          'playlist', 'roster', 'isPublic', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.tabLabel is string && data.tabLabel.size() >= 1 && data.tabLabel.size() <= 80 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.location is string && data.location.size() <= 160 &&
+        data.team is string && data.team.size() <= 120 &&
+        data.noticeText is string && data.noticeText.size() <= 1000 &&
+        data.playlist is list && data.playlist.size() <= 30 &&
+        (data.playlist.size() == 0 || data.playlist[0] is map) &&
+        data.roster is list && data.roster.size() <= 40 &&
+        (data.roster.size() == 0 || data.roster[0] is map) &&
+        data.isPublic is bool &&
+        isValidId(data.updatedBy) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAnnouncement(data) {
+      return data.keys().hasAll(['title', 'meta', 'body', 'tone', 'isPublic', 'authorId', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['title', 'meta', 'body', 'tone', 'isPublic', 'authorId', 'createdAt', 'updatedAt']) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.meta is string && data.meta.size() <= 60 &&
+        data.body is string && data.body.size() >= 1 && data.body.size() <= 1500 &&
+        data.tone is string && data.tone in ['primary', 'secondary'] &&
+        data.isPublic is bool &&
+        isValidId(data.authorId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTeam(data) {
+      return data.keys().hasAll(['name', 'leader', 'membersCount', 'members', 'isPublic', 'updatedAt']) &&
+        data.keys().hasOnly(['name', 'leader', 'membersCount', 'members', 'isPublic', 'updatedAt']) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.leader is string && data.leader.size() <= 120 &&
+        data.membersCount is number && data.membersCount >= 0 && data.membersCount <= 40 &&
+        data.members is list && data.members.size() <= 40 &&
+        (data.members.size() == 0 || data.members[0] is string) &&
+        data.isPublic is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDispatchLog(data) {
+      return data.keys().hasAll(['team', 'subject', 'channels', 'message', 'sentAt', 'authorId', 'createdAt']) &&
+        data.keys().hasOnly(['team', 'subject', 'channels', 'message', 'sentAt', 'authorId', 'createdAt']) &&
+        data.team is string && data.team.size() >= 1 && data.team.size() <= 120 &&
+        data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 160 &&
+        data.channels is list && data.channels.size() > 0 && data.channels.size() <= 5 && data.channels[0] is string &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 2000 &&
+        data.sentAt is string && data.sentAt.size() <= 60 &&
+        isValidId(data.authorId) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll([
+          'parishName', 'portalName', 'logoUrl', 'primaryColor', 'secondaryColor',
+          'cancaoNovaUrl', 'youtubePsalmUrl', 'liturgicalFunctions', 'isPublic', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'parishName', 'portalName', 'logoUrl', 'primaryColor', 'secondaryColor',
+          'cancaoNovaUrl', 'youtubePsalmUrl', 'liturgicalFunctions', 'seeded', 'isPublic', 'updatedAt'
+        ]) &&
+        data.parishName is string && data.parishName.size() >= 1 && data.parishName.size() <= 120 &&
+        data.portalName is string && data.portalName.size() >= 1 && data.portalName.size() <= 120 &&
+        isValidSafeUrl(data.logoUrl) &&
+        data.primaryColor is string && data.primaryColor.size() <= 20 && data.primaryColor.matches('^#[0-9a-fA-F]{6}$') &&
+        data.secondaryColor is string && data.secondaryColor.size() <= 20 && data.secondaryColor.matches('^#[0-9a-fA-F]{6}$') &&
+        isValidSafeUrl(data.cancaoNovaUrl) &&
+        isValidSafeUrl(data.youtubePsalmUrl) &&
+        data.liturgicalFunctions is list && data.liturgicalFunctions.size() > 0 && data.liturgicalFunctions.size() <= 40 &&
+        data.liturgicalFunctions[0] is string &&
+        (!('seeded' in data) || data.seeded is bool) &&
+        data.isPublic is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProjector(data) {
+      return data.keys().hasAll([
+          'category', 'title', 'content', 'imageUrl', 'pinImage',
+          'fixedNotice', 'freeNotice', 'isPublic', 'updatedBy', 'updatedAt', 'clientUpdatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'category', 'title', 'content', 'imageUrl', 'pinImage',
+          'fixedNotice', 'freeNotice', 'isPublic', 'updatedBy', 'updatedAt', 'clientUpdatedAt'
+        ]) &&
+        data.category is string && data.category.size() <= 120 &&
+        data.title is string && data.title.size() <= 200 &&
+        data.content is string && data.content.size() <= 4000 &&
+        isValidSafeUrl(data.imageUrl) &&
+        data.pinImage is bool &&
+        data.fixedNotice is string && data.fixedNotice.size() <= 1000 &&
+        data.freeNotice is string && data.freeNotice.size() <= 2000 &&
+        data.isPublic is bool &&
+        isValidId(data.updatedBy) &&
+        data.updatedAt is timestamp &&
+        data.clientUpdatedAt is number && data.clientUpdatedAt >= 0;
+    }
+
+    // ------------------------------------------------------------------
+    // Collection Rules
+    // ------------------------------------------------------------------
+
+    // Connectivity health-check document (read-only)
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+
+    // Trusted Admin Allowlist
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(userId) && isValidAdminRecord(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(userId) && userId != request.auth.uid;
+    }
+
+    // User Profiles (PII Isolated to Owner or Admin)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isVerified() && isValidId(userId) && isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          (isBootstrappedAdmin() && userId == request.auth.uid && incoming().role == 'Admin' && incoming().status == 'active') ||
+          (userId == request.auth.uid && incoming().role == 'Músico' && incoming().status == 'pending') ||
+          isAdmin()
+        );
+      allow update: if isVerified() && isValidId(userId) && isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'initials', 'role', 'team', 'status', 'updatedAt'])) ||
+          (isOwner(userId) &&
+            incoming().role == existing().role &&
+            incoming().status == existing().status &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'initials', 'team', 'updatedAt']))
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // Registration Requests (PII Isolated to Requester or Admin)
+    match /registrationRequests/{requestId} {
+      allow get: if isValidId(requestId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if isVerified() && isValidId(requestId) && isValidRegistrationRequest(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().assignedRole == incoming().requestedRole &&
+        incoming().requestedRole != 'Admin' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(requestId) && isValidRegistrationRequest(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['assignedRole', 'status', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(requestId);
+    }
+
+    // Songs Library (Public approved library; verified writes)
+    match /songs/{songId} {
+      allow get: if isValidId(songId) && (resource == null || existing().approved == true || isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if resource.data.approved == true || isAdmin();
+      allow create: if isVerified() && isValidId(songId) && isValidSong(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (isAdmin() || (isActiveMember() && incoming().approved == true));
+      allow update: if isVerified() && isValidId(songId) && isValidSong(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'author', 'liturgicalFunction', 'key', 'formatLabel', 'lines', 'approved', 'updatedAt'])) ||
+          (isOwner(existing().ownerId) && incoming().approved == existing().approved &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'author', 'liturgicalFunction', 'key', 'formatLabel', 'lines', 'updatedAt']))
+        );
+      allow delete: if isAdmin() && isValidId(songId);
+    }
+
+    // Mass Celebrations, Playlists & Rosters
+    match /masses/{massId} {
+      allow get: if isValidId(massId) && (resource == null || existing().isPublic == true || isAdmin());
+      allow list: if resource.data.isPublic == true || isAdmin();
+      allow create: if isAdmin() && isValidId(massId) && isValidMass(incoming()) &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(massId) && isValidMass(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['tabLabel', 'title', 'location', 'team', 'noticeText', 'playlist', 'roster', 'isPublic', 'updatedBy', 'updatedAt'])) ||
+          (isActiveMember() && incoming().isPublic == existing().isPublic &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['playlist', 'roster', 'noticeText', 'updatedBy', 'updatedAt']))
+        );
+      allow delete: if isAdmin() && isValidId(massId);
+    }
+
+    // Announcements
+    match /announcements/{announcementId} {
+      allow get: if isValidId(announcementId) && (resource == null || existing().isPublic == true || isAdmin());
+      allow list: if resource.data.isPublic == true || isAdmin();
+      allow create: if isAdmin() && isValidId(announcementId) && isValidAnnouncement(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(announcementId) && isValidAnnouncement(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'meta', 'body', 'tone', 'isPublic', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(announcementId);
+    }
+
+    // Parish Teams
+    match /teams/{teamId} {
+      allow get: if isValidId(teamId) && (resource == null || existing().isPublic == true || isAdmin());
+      allow list: if resource.data.isPublic == true || isAdmin();
+      allow create: if isAdmin() && isValidId(teamId) && isValidTeam(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(teamId) && isValidTeam(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'leader', 'membersCount', 'members', 'isPublic', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(teamId);
+    }
+
+    // Admin-Only Dispatch Logs
+    match /dispatchLogs/{logId} {
+      allow get: if isAdmin() && isValidId(logId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(logId) && isValidDispatchLog(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(logId);
+    }
+
+    // Portal Settings & Branding
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && (resource == null || existing().isPublic == true || isAdmin());
+      allow list: if resource.data.isPublic == true || isAdmin();
+      allow create: if isAdmin() && isValidId(settingId) && isValidSettings(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(settingId) && isValidSettings(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'parishName', 'portalName', 'logoUrl', 'primaryColor', 'secondaryColor',
+          'cancaoNovaUrl', 'youtubePsalmUrl', 'liturgicalFunctions', 'seeded', 'isPublic', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Live Projector Assembly Screen (Public Read, Authenticated Admin / Active Member Write)
+    match /projector/{screenId} {
+      allow get: if isValidId(screenId) && (resource == null || existing().isPublic == true || isAdmin());
+      allow list: if false;
+      allow create: if isVerified() && isValidId(screenId) && isValidProjector(incoming()) &&
+        (isAdmin() || isActiveMember()) &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(screenId) && isValidProjector(incoming()) &&
+        (isAdmin() || isActiveMember()) &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'category', 'title', 'content', 'imageUrl', 'pinImage',
+          'fixedNotice', 'freeNotice', 'isPublic', 'updatedBy', 'updatedAt', 'clientUpdatedAt'
+        ]);
+      allow delete: if false;
+    }
+  }
+}
