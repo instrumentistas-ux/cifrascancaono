@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
+  BookOpen,
   Calendar,
   ChevronDown,
   ChevronUp,
@@ -410,14 +412,22 @@ export default function PlaylistsPage() {
                       {item.fn}
                     </span>
 
-                    <div className="flex flex-col min-w-0">
-                      <span className="font-headline text-[16px] font-semibold text-light-on-surface truncate">
-                        {item.title}
+                    <Link
+                      href={`/cifras?playlist=${encodeURIComponent(activeMass.id)}&idx=${idx}`}
+                      title={`Abrir cifra de ${item.title}`}
+                      className="flex flex-col min-w-0 flex-1 group rounded-[6px] px-2 py-1 -mx-2 hover:bg-light-surface-container-low transition-colors"
+                    >
+                      <span className="font-headline text-[16px] font-semibold text-light-on-surface group-hover:text-light-primary truncate flex items-center gap-1.5 transition-colors">
+                        <span className="truncate">{item.title}</span>
+                        <BookOpen
+                          className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover:opacity-100 text-light-primary"
+                          aria-hidden="true"
+                        />
                       </span>
                       <span className="text-[12px] text-light-on-surface-variant truncate">
-                        {item.author}
+                        {item.author} · Clique para abrir a cifra
                       </span>
-                    </div>
+                    </Link>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">

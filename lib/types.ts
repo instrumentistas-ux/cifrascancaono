@@ -100,6 +100,7 @@ export interface ActiveUser {
   email: string;
   role: UserRole;
   team: string;
+  status?: 'pending' | 'active' | 'rejected';
 }
 
 export interface ParishTeam {

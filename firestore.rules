@@ -269,13 +269,12 @@ service cloud.firestore {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
       allow create: if isVerified() && isValidId(userId) && isValidUserProfile(incoming()) &&
-        incoming().uid == request.auth.uid &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time &&
         (
-          (isBootstrappedAdmin() && userId == request.auth.uid && incoming().role == 'Admin' && incoming().status == 'active') ||
-          (userId == request.auth.uid && incoming().role == 'Músico' && incoming().status == 'pending') ||
-          isAdmin()
+          (isBootstrappedAdmin() && userId == request.auth.uid && incoming().uid == request.auth.uid && incoming().role == 'Admin' && incoming().status == 'active') ||
+          (userId == request.auth.uid && incoming().uid == request.auth.uid && incoming().role == 'Músico' && incoming().status == 'pending') ||
+          (isAdmin() && incoming().uid == userId)
         );
       allow update: if isVerified() && isValidId(userId) && isValidUserProfile(incoming()) &&
         incoming().uid == existing().uid &&

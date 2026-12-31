@@ -11,6 +11,7 @@ import {
   createDispatchLogInFirestore,
   createRegistrationRequestInFirestore,
   createSongInFirestore,
+  deleteUserInFirestore,
   ensureUserProfileDoc,
   fetchAdminCollections,
   fetchPublicAnnouncements,
@@ -23,6 +24,7 @@ import {
   saveProjectorLive,
   saveTeamInFirestore,
   seedInitialParishData,
+  updateUserInFirestore,
 } from '@/lib/firestore-service';
 import {
   DEFAULT_LITURGICAL_FUNCTIONS,
@@ -106,6 +108,17 @@ interface ParishContextValue extends PersistedState {
   addPendingUser: (user: Omit<PendingUser, 'id' | 'assignedRole'>) => void;
   approvePendingUser: (id: string, role: UserRole) => void;
   rejectPendingUser: (id: string) => void;
+  refreshAdminUsers: () => Promise<void>;
+  updateManagedUser: (
+    id: string,
+    patch: {
+      name?: string;
+      role?: UserRole;
+      team?: string;
+      status?: 'pending' | 'active' | 'rejected';
+    }
+  ) => Promise<void>;
+  removeManagedUser: (id: string) => Promise<void>;
   addLiturgicalFunction: (fnName: string) => void;
   removeLiturgicalFunction: (fnName: string) => void;
   addTeamMember: (teamId: string, member: string) => void;
@@ -152,7 +165,7 @@ function ensureAdminUser(users: ActiveUser[] | undefined): ActiveUser[] {
       u.email.toLowerCase() === SEED_ADMIN_USER.email.toLowerCase()
   );
   if (hasAdmin) return list;
-  return [SEED_ADMIN_USER, ...list];
+  return [{ ...SEED_ADMIN_USER, status: 'active' }, ...list];
 }
 
 function normalizePortalName(raw: string | undefined): string {
@@ -939,29 +952,56 @@ export function ParishProvider({ children }: { children: React.ReactNode }) {
 
   const approvePendingUser = useCallback(
     (id: string, role: UserRole) => {
-      setState((prev) => {
-        const target = prev.pendingUsers.find((u) => u.id === id);
-        if (!target) return prev;
-        const newUser: ActiveUser = {
-          id: `u-${Date.now()}`,
-          name: target.name,
-          initials: makeInitials(target.name),
-          email: target.email,
-          role,
-          team: role === 'Pascom' ? 'Pascom Matriz' : 'Equipe Santa Cecília',
-        };
-        return {
-          ...prev,
-          pendingUsers: prev.pendingUsers.filter((u) => u.id !== id),
-          activeUsers: [...prev.activeUsers, newUser],
-        };
-      });
-      if (isFirebaseAdminRef.current) {
-        void approveRegistrationRequestInFirestore(id, role).catch((err) => {
-          handleCloudError(err, 'Erro ao aprovar usuário no Firebase.');
-        });
+      const target = stateRef.current.pendingUsers.find((u) => u.id === id);
+      if (!target) return;
+
+      const optimisticId = `approved-${id.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 100)}`;
+      const optimisticUser: ActiveUser = {
+        id: optimisticId,
+        name: target.name,
+        initials: makeInitials(target.name),
+        email: target.email,
+        role,
+        team: role === 'Pascom' ? 'Pascom Matriz' : 'Equipe Santa Cecília',
+        status: 'active',
+      };
+
+      setState((prev) => ({
+        ...prev,
+        pendingUsers: prev.pendingUsers.filter((u) => u.id !== id),
+        activeUsers: [
+          ...prev.activeUsers.filter(
+            (u) =>
+              u.id !== optimisticUser.id &&
+              u.email.trim().toLowerCase() !== optimisticUser.email.trim().toLowerCase()
+          ),
+          optimisticUser,
+        ],
+      }));
+
+      const fbUser = firebaseUserRef.current;
+      if (fbUser && isFirebaseAdminRef.current) {
+        void approveRegistrationRequestInFirestore(id, role, fbUser.uid, target)
+          .then((persisted) => {
+            if (!persisted) return;
+            setState((prev) => ({
+              ...prev,
+              activeUsers: [
+                ...prev.activeUsers.filter(
+                  (u) =>
+                    u.id !== optimisticId &&
+                    u.id !== persisted.id &&
+                    u.email.trim().toLowerCase() !== persisted.email.trim().toLowerCase()
+                ),
+                persisted,
+              ],
+            }));
+          })
+          .catch((err) => {
+            handleCloudError(err, 'Erro ao aprovar usuário no Firebase.');
+          });
       }
-      showToast('Usuário aprovado e notificado por WhatsApp e E-mail.');
+      showToast(`${target.name} aprovado(a) e adicionado(a) à lista de usuários.`);
     },
     [handleCloudError, showToast]
   );
@@ -978,6 +1018,98 @@ export function ParishProvider({ children }: { children: React.ReactNode }) {
         });
       }
       showToast('Solicitação recusada.');
+    },
+    [handleCloudError, showToast]
+  );
+
+  const refreshAdminUsers = useCallback(async () => {
+    if (!isFirebaseAdminRef.current) return;
+    try {
+      const adminData = await fetchAdminCollections();
+      setState((prev) => ({
+        ...prev,
+        pendingUsers: adminData.pendingUsers,
+        activeUsers:
+          adminData.activeUsers.length > 0
+            ? ensureAdminUser(adminData.activeUsers)
+            : prev.activeUsers,
+        dispatchLogs: adminData.dispatchLogs,
+      }));
+      showToast('Lista de usuários atualizada do Firebase.');
+    } catch (err) {
+      handleCloudError(err, 'Erro ao atualizar usuários do Firebase.');
+    }
+  }, [handleCloudError, showToast]);
+
+  const updateManagedUser = useCallback(
+    async (
+      id: string,
+      patch: {
+        name?: string;
+        role?: UserRole;
+        team?: string;
+        status?: 'pending' | 'active' | 'rejected';
+      }
+    ) => {
+      const fbUser = firebaseUserRef.current;
+      if (fbUser && id === fbUser.uid && patch.status && patch.status !== 'active') {
+        showToast('Você não pode bloquear a própria conta de administrador.');
+        return;
+      }
+      if (fbUser && id === fbUser.uid && patch.role && patch.role !== 'Admin') {
+        showToast('Você não pode remover a própria permissão de administrador.');
+        return;
+      }
+      setState((prev) => ({
+        ...prev,
+        activeUsers: prev.activeUsers.map((u) =>
+          u.id === id
+            ? {
+                ...u,
+                name: patch.name ?? u.name,
+                initials: patch.name ? makeInitials(patch.name) : u.initials,
+                role: patch.role ?? u.role,
+                team: patch.team ?? u.team,
+                status: patch.status ?? u.status ?? 'active',
+              }
+            : u
+        ),
+      }));
+      if (fbUser && isFirebaseAdminRef.current) {
+        try {
+          await updateUserInFirestore(id, patch, fbUser.uid);
+          showToast('Dados do usuário atualizados no Firebase.');
+        } catch (err) {
+          handleCloudError(err, 'Erro ao atualizar usuário no Firebase.');
+        }
+      } else {
+        showToast('Dados do usuário atualizados.');
+      }
+    },
+    [handleCloudError, showToast]
+  );
+
+  const removeManagedUser = useCallback(
+    async (id: string) => {
+      const fbUser = firebaseUserRef.current;
+      if (fbUser && id === fbUser.uid) {
+        showToast('Você não pode remover a própria conta de administrador.');
+        return;
+      }
+      setState((prev) => ({
+        ...prev,
+        activeUsers: prev.activeUsers.filter((u) => u.id !== id),
+      }));
+      if (fbUser && isFirebaseAdminRef.current) {
+        try {
+          await deleteUserInFirestore(id, fbUser.uid);
+          showToast('Usuário removido do Firebase.');
+        } catch (err) {
+          handleCloudError(err, 'Erro ao remover usuário no Firebase.');
+        }
+      } else {
+        showToast('Usuário removido da lista.');
+      }
     },
     [handleCloudError, showToast]
   );
@@ -1158,6 +1290,9 @@ export function ParishProvider({ children }: { children: React.ReactNode }) {
         addPendingUser,
         approvePendingUser,
         rejectPendingUser,
+        refreshAdminUsers,
+        updateManagedUser,
+        removeManagedUser,
         addLiturgicalFunction,
         removeLiturgicalFunction,
         addTeamMember,

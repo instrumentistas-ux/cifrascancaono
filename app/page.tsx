@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ArrowRight,
   BookOpen,
@@ -35,8 +35,10 @@ const ROLE_OPTIONS: { role: UserRole; label: string; icon: typeof Music }[] = [
   { role: 'Admin', label: 'Adm', icon: Shield },
 ];
 
-export default function HomePage() {
+function HomeContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const initialTab = searchParams.get('tab') === 'login' ? 'login' : 'register';
   const {
     branding,
     authAdminEmail,
@@ -50,7 +52,7 @@ export default function HomePage() {
     showToast,
   } = useParish();
 
-  const [authTab, setAuthTab] = useState<'register' | 'login'>('register');
+  const [authTab, setAuthTab] = useState<'register' | 'login'>(initialTab);
   const [regStep, setRegStep] = useState<1 | 2 | 3>(1);
   const [selectedRole, setSelectedRole] = useState<UserRole>('Músico');
 
@@ -846,5 +848,13 @@ export default function HomePage() {
         </div>
       </footer>
     </div>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-light-surface" />}>
+      <HomeContent />
+    </Suspense>
   );
 }

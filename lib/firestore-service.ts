@@ -275,19 +275,21 @@ export async function fetchAdminCollections(): Promise<{
         };
       });
 
-    const activeUsers: ActiveUser[] = usersSnap.docs
-      .filter((d) => d.data().status === 'active')
-      .map((d) => {
-        const data = d.data();
-        return {
-          id: d.id,
-          name: String(data.name || ''),
-          initials: String(data.initials || 'CN'),
-          email: String(data.email || ''),
-          role: (data.role as UserRole) || 'Músico',
-          team: String(data.team || ''),
-        };
-      });
+    const activeUsers: ActiveUser[] = usersSnap.docs.map((d) => {
+      const data = d.data();
+      const rawStatus = data.status;
+      const status: 'pending' | 'active' | 'rejected' =
+        rawStatus === 'pending' || rawStatus === 'rejected' ? rawStatus : 'active';
+      return {
+        id: d.id,
+        name: String(data.name || ''),
+        initials: String(data.initials || 'CN'),
+        email: String(data.email || ''),
+        role: (data.role as UserRole) || 'Músico',
+        team: String(data.team || ''),
+        status,
+      };
+    });
 
     const dispatchLogs: DispatchLogEntry[] = logSnap.docs.map((d) => {
       const data = d.data();
@@ -527,33 +529,91 @@ export async function createRegistrationRequestInFirestore(
 
 export async function approveRegistrationRequestInFirestore(
   requestId: string,
-  role: UserRole
-): Promise<void> {
+  role: UserRole,
+  actorUid: string,
+  fallbackPending?: PendingUser
+): Promise<ActiveUser | null> {
   const id = safeId(requestId, 'req');
+  const actor = safeId(actorUid, 'u');
   const path = `registrationRequests/${id}`;
   try {
     const reqRef = doc(db, 'registrationRequests', id);
     const snap = await getDoc(reqRef);
-    if (!snap.exists()) return;
-    const data = snap.data() as DocumentData;
-    await updateDoc(reqRef, {
-      assignedRole: role,
-      status: 'approved',
-      updatedAt: serverTimestamp(),
-    });
-    const ownerId = typeof data.ownerId === 'string' ? safeId(data.ownerId, 'u') : '';
-    if (ownerId) {
-      const userRef = doc(db, 'users', ownerId);
-      const userSnap = await getDoc(userRef);
-      if (userSnap.exists()) {
-        await updateDoc(userRef, {
-          role,
-          team: role === 'Pascom' ? 'Pascom Matriz' : 'Equipe Santa Cecília',
-          status: 'active',
-          updatedAt: serverTimestamp(),
+    const data = snap.exists() ? (snap.data() as DocumentData) : null;
+
+    if (snap.exists()) {
+      await updateDoc(reqRef, {
+        assignedRole: role,
+        status: 'approved',
+        updatedAt: serverTimestamp(),
+      });
+    }
+
+    const name = clamp(
+      String(data?.name || fallbackPending?.name || 'Novo Integrante').trim() || 'Novo Integrante',
+      120
+    );
+    const email = clamp(
+      String(data?.email || fallbackPending?.email || '').trim().toLowerCase(),
+      200
+    );
+    const team = clamp(
+      role === 'Pascom' ? 'Pascom Matriz' : 'Equipe Santa Cecília',
+      120
+    );
+    const rawOwnerId = typeof data?.ownerId === 'string' && data.ownerId.trim() ? data.ownerId : '';
+    const targetUserId = rawOwnerId
+      ? safeId(rawOwnerId, 'u')
+      : safeId(`approved-${id}`, 'u');
+
+    const userRef = doc(db, 'users', targetUserId);
+    const userSnap = await getDoc(userRef);
+
+    if (userSnap.exists()) {
+      await updateDoc(userRef, {
+        name,
+        initials: makeInitials(name),
+        role,
+        team,
+        status: 'active',
+        updatedAt: serverTimestamp(),
+      });
+    } else if (email) {
+      await setDoc(userRef, {
+        uid: targetUserId,
+        name,
+        initials: makeInitials(name),
+        email,
+        role,
+        team,
+        status: 'active',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
+
+    if (role === 'Admin' && email) {
+      const adminRef = doc(db, 'admins', targetUserId);
+      const adminSnap = await getDoc(adminRef);
+      if (!adminSnap.exists()) {
+        await setDoc(adminRef, {
+          email,
+          role: 'Admin',
+          grantedBy: actor,
+          createdAt: serverTimestamp(),
         });
       }
     }
+
+    return {
+      id: targetUserId,
+      name,
+      initials: makeInitials(name),
+      email,
+      role,
+      team,
+      status: 'active',
+    };
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
   }
@@ -564,6 +624,84 @@ export async function rejectRegistrationRequestInFirestore(requestId: string): P
   const path = `registrationRequests/${id}`;
   try {
     await deleteDoc(doc(db, 'registrationRequests', id));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
+export async function updateUserInFirestore(
+  userId: string,
+  patch: {
+    name?: string;
+    role?: UserRole;
+    team?: string;
+    status?: 'pending' | 'active' | 'rejected';
+  },
+  actorUid: string
+): Promise<void> {
+  const id = safeId(userId, 'u');
+  const actor = safeId(actorUid, 'u');
+  const path = `users/${id}`;
+  try {
+    const userRef = doc(db, 'users', id);
+    const snap = await getDoc(userRef);
+    if (!snap.exists()) return;
+    const existing = snap.data() as DocumentData;
+
+    const nextName =
+      patch.name !== undefined ? clamp(patch.name.trim() || String(existing.name || 'Usuário'), 120) : String(existing.name || 'Usuário');
+    const nextRole: UserRole = patch.role ?? ((existing.role as UserRole) || 'Músico');
+    const nextTeam =
+      patch.team !== undefined ? clamp(patch.team.trim(), 120) : String(existing.team || '');
+    const nextStatus: 'pending' | 'active' | 'rejected' =
+      patch.status ??
+      (existing.status === 'pending' || existing.status === 'rejected' ? existing.status : 'active');
+
+    await updateDoc(userRef, {
+      name: nextName,
+      initials: makeInitials(nextName),
+      role: nextRole,
+      team: nextTeam,
+      status: nextStatus,
+      updatedAt: serverTimestamp(),
+    });
+
+    // Keep /admins allowlist synchronized when promoting/demoting Admin role
+    const adminRef = doc(db, 'admins', id);
+    const email = clamp(String(existing.email || '').trim().toLowerCase(), 200);
+    if (nextRole === 'Admin' && nextStatus === 'active' && email) {
+      const adminSnap = await getDoc(adminRef);
+      if (!adminSnap.exists()) {
+        await setDoc(adminRef, {
+          email,
+          role: 'Admin',
+          grantedBy: actor,
+          createdAt: serverTimestamp(),
+        });
+      }
+    } else if (id !== actor && (nextRole !== 'Admin' || nextStatus !== 'active')) {
+      const adminSnap = await getDoc(adminRef);
+      if (adminSnap.exists()) {
+        await deleteDoc(adminRef);
+      }
+    }
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function deleteUserInFirestore(userId: string, actorUid: string): Promise<void> {
+  const id = safeId(userId, 'u');
+  const actor = safeId(actorUid, 'u');
+  if (id === actor) return;
+  const path = `users/${id}`;
+  try {
+    const adminRef = doc(db, 'admins', id);
+    const adminSnap = await getDoc(adminRef);
+    if (adminSnap.exists()) {
+      await deleteDoc(adminRef);
+    }
+    await deleteDoc(doc(db, 'users', id));
   } catch (error) {
     handleFirestoreError(error, OperationType.DELETE, path);
   }

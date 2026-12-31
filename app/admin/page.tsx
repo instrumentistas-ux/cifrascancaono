@@ -1,9 +1,11 @@
 'use client';
 
 import { Suspense, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { CheckCircle2, CloudUpload, Lock, LogIn, LogOut, Mail, Plus, ShieldCheck, UserPlus, X } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { AdminUsersManager } from '@/components/AdminUsersManager';
 import { useParish } from '@/components/ParishContext';
 import { ToastBanner } from '@/components/ToastBanner';
 import { sanitizeHttpUrl } from '@/lib/utils';
@@ -18,6 +20,7 @@ const ASSIGNABLE_ROLES: UserRole[] = [
 ];
 
 function AdminContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const {
     pendingUsers,
@@ -41,6 +44,9 @@ function AdminContent() {
     logout,
     approvePendingUser,
     rejectPendingUser,
+    refreshAdminUsers,
+    updateManagedUser,
+    removeManagedUser,
     addLiturgicalFunction,
     removeLiturgicalFunction,
     addTeamMember,
@@ -164,6 +170,11 @@ function AdminContent() {
     }
   };
 
+  const handleLogout = () => {
+    logout();
+    router.push('/?tab=login');
+  };
+
   const handleSeedFirebase = async () => {
     setSeedError('');
     setSeeding(true);
@@ -282,21 +293,21 @@ function AdminContent() {
               </p>
             </header>
 
-            {/* Login principal via Google (Firebase) */}
+            {/* Login principal via Google */}
             <div className="flex flex-col gap-3">
               {firebaseUser && !isFirebaseAdmin && (
                 <div className="p-3 rounded-[6px] bg-light-error-container text-light-on-error-container text-[13px] flex flex-col gap-2">
                   <span>
-                    A conta Google <strong>{firebaseUser.email}</strong> não possui permissão de
-                    administrador. Apenas <strong>cantorescn@gmail.com</strong> ou contas
-                    autorizadas em <strong>/admins</strong> podem acessar este painel.
+                    A conta <strong>{firebaseUser.email}</strong> não possui permissão de
+                    administrador. Entre com <strong>cantorescn@gmail.com</strong> ou outra conta
+                    autorizada.
                   </span>
                   <button
                     type="button"
-                    onClick={logout}
+                    onClick={handleLogout}
                     className="self-start text-[12px] font-semibold underline cursor-pointer"
                   >
-                    Sair desta conta Google
+                    Sair e trocar de conta
                   </button>
                 </div>
               )}
@@ -308,15 +319,15 @@ function AdminContent() {
                 className="w-full min-h-[44px] px-5 py-2.5 rounded-[6px] bg-light-primary text-light-on-primary text-[14px] font-semibold inline-flex items-center justify-center gap-2 hover:bg-light-primary-container disabled:opacity-60 cursor-pointer transition-colors"
               >
                 <LogIn className="w-4 h-4" aria-hidden="true" />
-                <span>
-                  {googleLoading ? 'Conectando ao Google...' : 'Entrar com Google (Firebase)'}
-                </span>
+                <span>{googleLoading ? 'Entrando...' : 'Entrar com Google'}</span>
               </button>
 
-              <p className="text-[12px] leading-[18px] text-light-on-surface-variant text-center m-0">
-                Recomendado: use sua conta Google <strong>cantorescn@gmail.com</strong> (não usa
-                senha do site).
-              </p>
+              <Link
+                href="/?tab=login"
+                className="w-full min-h-[40px] px-4 py-2 rounded-[6px] border border-light-outline-variant text-light-on-surface text-[13px] font-semibold inline-flex items-center justify-center hover:bg-light-surface-container-low transition-colors"
+              >
+                Ir para a tela de login
+              </Link>
 
               {googleError && (
                 <div className="p-3 rounded-[6px] bg-light-error-container text-light-on-error-container text-[13px] font-semibold">
@@ -325,18 +336,15 @@ function AdminContent() {
               )}
             </div>
 
-            <div className="flex items-center gap-3">
-              <div className="flex-1 h-px bg-light-outline-variant" />
-              <span className="text-[12px] text-light-on-surface-variant whitespace-nowrap">
-                ou acesso alternativo local (sem Firebase)
-              </span>
-              <div className="flex-1 h-px bg-light-outline-variant" />
-            </div>
-
-            {authConfigured === null ? (
-              <div className="py-4 text-center text-[14px] text-light-on-surface-variant">
-                Consultando estado da autenticação...
-              </div>
+            <details className="border-t border-light-outline-variant pt-4 group">
+              <summary className="text-[12px] font-semibold text-light-on-surface-variant cursor-pointer hover:text-light-primary select-none">
+                Outras opções de entrada (e-mail e senha)
+              </summary>
+              <div className="pt-4">
+                {authConfigured === null ? (
+                  <div className="py-2 text-center text-[13px] text-light-on-surface-variant">
+                    Verificando...
+                  </div>
             ) : authConfigured === false ? (
               <form onSubmit={handleAdminSetup} className="flex flex-col gap-4">
                 {authError && (
@@ -452,7 +460,9 @@ function AdminContent() {
                   {authSubmitting ? 'Verificando...' : 'Entrar no Admin'}
                 </button>
               </form>
-            )}
+                )}
+              </div>
+            </details>
           </article>
         </div>
       </AppShell>
@@ -491,7 +501,7 @@ function AdminContent() {
           )}
           <button
             type="button"
-            onClick={logout}
+            onClick={handleLogout}
             className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[6px] border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-[14px] font-semibold hover:bg-light-surface-container-low cursor-pointer transition-colors"
           >
             <LogOut className="w-4 h-4" aria-hidden="true" />
@@ -558,7 +568,8 @@ function AdminContent() {
                 : 'text-light-on-surface-variant hover:text-light-on-surface'
             }`}
           >
-            Usuários ({pendingUsers.length})
+            Usuários ({activeUsers.length}
+            {pendingUsers.length > 0 ? ` · ${pendingUsers.length} pend.` : ''})
           </button>
           <button
             role="tab"
@@ -676,32 +687,17 @@ function AdminContent() {
               )}
             </article>
 
-            {/* Membros Ativos */}
-            <article className="rounded-[8px] border border-light-outline-variant bg-light-surface-container-lowest p-5 sm:p-6 flex flex-col gap-4">
-              <h2 className="font-headline text-[20px] font-semibold text-light-on-surface border-b border-light-outline-variant pb-3">
-                Membros Ativos ({activeUsers.length})
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {activeUsers.map((u) => (
-                  <div
-                    key={u.id}
-                    className="p-3.5 rounded-[6px] border border-light-outline-variant bg-light-surface flex items-center gap-3"
-                  >
-                    <span className="w-9 h-9 rounded-full bg-light-primary text-light-on-primary text-[12px] font-semibold flex items-center justify-center shrink-0">
-                      {u.initials}
-                    </span>
-                    <div className="flex flex-col min-w-0">
-                      <span className="text-[14px] font-semibold text-light-on-surface truncate">
-                        {u.name}
-                      </span>
-                      <span className="text-[12px] text-light-on-surface-variant truncate">
-                        {u.role} · {u.team}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </article>
+            {/* Todos os Usuários Cadastrados */}
+            <AdminUsersManager
+              users={activeUsers}
+              teams={teams}
+              currentAdminUid={firebaseUser?.uid ?? null}
+              currentAdminEmail={firebaseUser?.email ?? currentUser.email}
+              isFirebaseAdmin={isFirebaseAdmin}
+              onRefresh={refreshAdminUsers}
+              onUpdateUser={updateManagedUser}
+              onRemoveUser={removeManagedUser}
+            />
           </section>
         )}
 
